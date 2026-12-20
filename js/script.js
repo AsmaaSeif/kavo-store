@@ -1615,40 +1615,40 @@ if (!saved) {
     }
 
 //////menu toggle
-    function toggleMobileMenu(forceState) {
-  const drawer = document.getElementById('mobileDrawer');
-  const backdrop = document.getElementById('mobileMenuBackdrop');
-  const btn = document.getElementById('mobileMenuBtn');
-  if (!drawer || !backdrop) return;
+//     function toggleMobileMenu(forceState) {
+//   const drawer = document.getElementById('mobileDrawer');
+//   const backdrop = document.getElementById('mobileMenuBackdrop');
+//   const btn = document.getElementById('mobileMenuBtn');
+//   if (!drawer || !backdrop) return;
 
-  const isCurrentlyOpen = drawer.dataset.open === 'true';
-  const shouldOpen = typeof forceState === 'boolean' ? forceState : !isCurrentlyOpen;
+//   const isCurrentlyOpen = drawer.dataset.open === 'true';
+//   const shouldOpen = typeof forceState === 'boolean' ? forceState : !isCurrentlyOpen;
 
-  drawer.dataset.open = String(shouldOpen);
-  drawer.setAttribute('aria-hidden', String(!shouldOpen));
-  if (btn) btn.setAttribute('aria-expanded', String(shouldOpen));
+//   drawer.dataset.open = String(shouldOpen);
+//   drawer.setAttribute('aria-hidden', String(!shouldOpen));
+//   if (btn) btn.setAttribute('aria-expanded', String(shouldOpen));
 
-  if (shouldOpen) {
-    backdrop.classList.remove('opacity-0', 'pointer-events-none');
-    backdrop.classList.add('opacity-100');
-    drawer.classList.remove('-translate-x-full', 'rtl:translate-x-full');
-    drawer.classList.add('translate-x-0');
-    document.body.classList.add('overflow-hidden');
-  } else {
-    backdrop.classList.add('opacity-0', 'pointer-events-none');
-    backdrop.classList.remove('opacity-100');
-    drawer.classList.add('-translate-x-full', 'rtl:translate-x-full');
-    drawer.classList.remove('translate-x-0');
-    document.body.classList.remove('overflow-hidden');
-  }
+//   if (shouldOpen) {
+//     backdrop.classList.remove('opacity-0', 'pointer-events-none');
+//     backdrop.classList.add('opacity-100');
+//     drawer.classList.remove('-translate-x-full', 'rtl:translate-x-full');
+//     drawer.classList.add('translate-x-0');
+//     document.body.classList.add('overflow-hidden');
+//   } else {
+//     backdrop.classList.add('opacity-0', 'pointer-events-none');
+//     backdrop.classList.remove('opacity-100');
+//     drawer.classList.add('-translate-x-full', 'rtl:translate-x-full');
+//     drawer.classList.remove('translate-x-0');
+//     document.body.classList.remove('overflow-hidden');
+//   }
 
-  if (window.lucide && typeof window.lucide.createIcons === 'function') {
-    window.lucide.createIcons();
-  }
-}
+//   if (window.lucide && typeof window.lucide.createIcons === 'function') {
+//     window.lucide.createIcons();
+//   }
+// }
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    toggleMobileMenu(false);
-  }
-});
+// document.addEventListener('keydown', (e) => {
+//   if (e.key === 'Escape') {
+//     toggleMobileMenu(false);
+//   }
+// });
