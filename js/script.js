@@ -385,7 +385,7 @@
       try {
         const heroImg = document.getElementById('heroFeaturedImg');
         if (heroImg) {
-          heroImg.src = createSneakerSvgDataUri('images/kavo-Sb.jpeg', '#FAF9F5', '#234224');
+          heroImg.src = 'images/kavo-Sb.jpeg';
         }
 
         applyLanguage();
