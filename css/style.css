@@ -1,0 +1,249 @@
+    /* Typography switching based on layout direction (RTL for Arabic, LTR for English) */
+    body {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Align top announcement text directly above the navigation menu links */
+    #topAnnouncementBar {
+      line-height: 1.2;
+    }
+
+    .kavo-announcement-track {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .kavo-announcement-spacer,
+    .kavo-announcement-actions-spacer {
+      flex-shrink: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .kavo-announcement-spacer {
+      width: 56px;
+    }
+
+    @media (min-width: 640px) {
+      .kavo-announcement-spacer {
+        width: 64px;
+      }
+    }
+
+    .kavo-announcement-actions-spacer {
+      width: 152px;
+    }
+
+    @media (min-width: 640px) {
+      .kavo-announcement-actions-spacer {
+        width: 196px;
+      }
+    }
+
+    .kavo-announcement-nav-slot {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    @media (max-width: 767px) {
+      .kavo-announcement-spacer,
+      .kavo-announcement-actions-spacer {
+        display: none;
+      }
+
+      .kavo-announcement-nav-slot {
+        justify-content: center;
+      }
+    }
+
+    .smooth-transition {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Custom Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #F6F4EB;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #4A6B4B;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #234224;
+    }
+
+    /* Floating motion for the featured hero sneaker */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(-3.5deg);
+      }
+      50% {
+        transform: translateY(-14px) rotate(1.5deg);
+      }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Kavo Logo Script Wordmark Styling */
+    .kavo-wordmark {
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .kavo-a-bow {
+      position: relative;
+      display: inline-block;
+    }
+
+    .kavo-a-bow svg {
+      position: absolute;
+      left: 50%;
+      top: -0.34em;
+      transform: translateX(-48%);
+      width: 1.05em;
+      height: 0.52em;
+      pointer-events: none;
+    }
+
+    /* Symmetrical Page Container */
+    .kavo-container {
+      width: 100%;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* Action button hover effect */
+    .kavo-btn-hover {
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                  box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                  background-color 0.25s ease;
+    }
+
+    .kavo-btn-hover:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 22px -6px rgba(35, 66, 36, 0.42);
+    }
+
+    .kavo-btn-hover:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Reveal & card hover effects for Features & Contact sections */
+    #contact .how-reveal,
+    #features .how-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--step-delay, 0s);
+    }
+
+    #contact.is-visible .how-reveal,
+    #features.is-visible .how-reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #contact .how-step-card,
+    #features .how-step-card {
+      position: relative;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.32s ease;
+    }
+
+    #contact .how-step-card:hover,
+    #features .how-step-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(35, 66, 36, 0.32);
+      box-shadow: 0 18px 34px -12px rgba(35, 66, 36, 0.16);
+    }
+
+    #contact .how-step-icon,
+    #features .how-step-icon {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.3s ease,
+                  color 0.3s ease;
+    }
+
+    #contact .how-step-card:hover .how-step-icon,
+    #features .how-step-card:hover .how-step-icon {
+      transform: scale(1.1) translateY(-2px) rotate(4deg);
+      background-color: #234224;
+      color: #F6F4EB;
+    }
+
+    @keyframes kavoGentleFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes kavoWhatsappPulse {
+      0%, 100% {
+        box-shadow: 0 10px 22px -6px rgba(35, 66, 36, 0.32);
+      }
+      50% {
+        box-shadow: 0 14px 28px -4px rgba(35, 66, 36, 0.52);
+      }
+    }
+
+    #contact.is-visible .how-step-icon svg,
+    #features.is-visible .how-step-icon svg {
+      animation: kavoGentleFloat 3.2s ease-in-out infinite;
+    }
+
+    #contact.is-visible .contact-wa-cta {
+      animation: kavoWhatsappPulse 2.8s ease-in-out infinite;
+    }
+
+    #contact .how-step-card:hover .how-step-icon svg,
+    #features .how-step-card:hover .how-step-icon svg,
+    #contact .contact-wa-cta:hover {
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #contact .how-reveal,
+      #features .how-reveal,
+      #contact .how-step-card,
+      #features .how-step-card,
+      #contact .how-step-icon,
+      #features .how-step-icon,
+      #contact .how-step-icon svg,
+      #features .how-step-icon svg,
+      #contact .contact-wa-cta {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
