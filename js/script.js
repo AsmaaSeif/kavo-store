@@ -481,7 +481,8 @@
               badgeEn: row.badge_en || null,
               stock: stockObj,
               sizes: parsedSizes.length > 0 ? parsedSizes : [37, 38, 39, 40, 41],
-              image: (!row.image || isMissingPlaceholder) ? fallbackCardImg : row.image
+              image2: row.image2 || null,
+              image: (!row.image || isMissingPlaceholder) ? fallbackCardImg : row.image,
             };
           });
         }
@@ -828,6 +829,13 @@
         this.src = createSneakerSvgDataUri(product.nameEn || 'KAVO', '#F6F4EB', '#234224');
       };
       modalImg.src = product.image;
+      let showSecond = false;
+      modalImg.style.cursor = product.image2 ? 'pointer' : 'default';
+      modalImg.onclick = () => {
+        if (!product.image2) return;
+        showSecond = !showSecond;
+        modalImg.src = showSecond ? product.image2 : product.image;
+};
       modalImg.alt = currentLang === 'ar' ? product.nameAr : product.nameEn;
 
       document.getElementById('modalTitle').textContent = currentLang === 'ar' ? product.nameAr : product.nameEn;
