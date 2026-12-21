@@ -200,6 +200,7 @@
         navContact: 'تواصل معنا',
         cartBtn: 'السلة',
         heroTitleLine1: 'تألّق في كل خطوة',
+        featuresTitle: 'ليه تشتري الأسنيكرز من Kavo؟',
         heroSubtitle: 'تصميمات عصرية تجمع بين الراحة الفائقة والخامات المختارة بعناية لكل خطوة في يومك. اطلب الآن بسهولة وأمان.',
         heroCtaPrimary: 'تسوق الأسنيكرز الآن',
         servicesEyebrow: 'خدماتنا',
@@ -221,7 +222,7 @@
         noResultsTitle: 'لم نجد أسنيكرز مطابقة لبحثك',
         noResultsDesc: 'جرب البحث بكلمة أخرى أو تصفح كل الموديلات',
         resetFiltersBtn: 'عرض الكل',
-        selectSizeQuick: 'Select Size',
+        selectSizeQuick: 'اختر المقاس',
         soldOutBadge: 'نفدت الكمية',
         unavailableBtn: 'غير متوفر',
         lowStockBadge: 'باقي {n} فقط',
@@ -238,7 +239,7 @@
         contactSubtitle: 'عندك استفسار عن المقاسات أو توفر الموديلات أو طلبك؟ تواصل مع فريق Kavo مباشرة على واتساب.',
         contactWhatsappBtn: 'تواصل عبر واتساب',
         allRights: 'جميع الحقوق محفوظة.',
-        selectSizeLabel: 'Select Size',
+        selectSizeLabel: 'اختر المقاس',
         pleaseSelectSize: 'يرجى اختيار المقاس المتاح أولاً',
         addToCartBtn: 'أضف إلى السلة',
         drawerCartTitle: 'سلة المشتريات',
@@ -254,7 +255,7 @@
         chooseGovPlaceholder: 'اختر المحافظة / المنطقة...',
         addressLabel: 'العنوان بالتفصيل (المنطقة، الشارع، رقم العمارة) *',
         notesLabel: 'ملاحظات إضافية (اختياري)',
-        confirmOrderBtn: 'Confirm',
+        confirmOrderBtn: 'تأكيد الطلب',
         subtotalLabel: 'المجموع الفرعي:',
         shippingLabel: 'مصاريف الشحن:',
         freeShipping: 'مجاني',
@@ -284,6 +285,7 @@
         navFeatures: 'Why Kavo?',
         navContact: 'Contact Us',
         cartBtn: 'Cart',
+        featuresTitle: 'Why Shop Sneakers at Kavo?',
         heroTitleLine1: 'STEP IN STYLE',
         heroSubtitle: 'Modern sneakers engineered for all-day comfort and standout street style. Order online in seconds with fast delivery across Egypt.',
         heroCtaPrimary: 'Shop Sneakers Now',
@@ -595,6 +597,11 @@
       const mobileLangLabel = document.getElementById('mobileLangToggleLabel');
       if (mobileLangLabel) mobileLangLabel.textContent = t.langBtn;
       document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+      const value = t[el.dataset.i18n];
+      if (value !== undefined) el.textContent = value;
+});
     }
 
     // 8. CATEGORY TABS & CATALOG RENDERING
@@ -1602,57 +1609,7 @@ if (!saved) {
       }, 3500);
     }
 
-// الصقي هذا الكود في نهاية js/script.js (أو جربيه في Console) لفحص المفاتيح وتطبيق الترجمة
-(function fixArabicTranslation() {
-  if (typeof TRANSLATIONS === 'undefined') {
-    console.warn('TRANSLATIONS غير معرّف');
-    return;
-  }
-
-  const lang = typeof currentLang !== 'undefined' ? currentLang : document.documentElement.lang;
-  const dict = TRANSLATIONS[lang] || TRANSLATIONS.ar;
-
-  // 1. فحص مفاتيح data-i18n غير الموجودة في القاموس
-  const missingKeys = new Set();
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (key && !(key in dict)) {
-      missingKeys.add(key);
-    } else if (key && dict[key] != null) {
-      el.textContent = dict[key];
-    }
-  });
-
-  if (missingKeys.size > 0) {
-    console.warn('مفاتيح data-i18n غير موجودة في TRANSLATIONS.' + lang + ':', Array.from(missingKeys));
-  }
-
-  // 2. تحديث placeholder البحث
-  const searchInput = document.getElementById('searchInput');
-  if (searchInput && dict.searchPlaceholder) {
-    searchInput.placeholder = dict.searchPlaceholder;
-  }
-
-  // 3. تحديث خيارات الترتيب
-  const sortSelect = document.getElementById('sortSelect');
-  if (sortSelect) {
-    sortSelect.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    const map = {
-      all: dict.sortAllSneakers,
-      'price-asc': dict.sortPriceAsc,
-      'price-desc': dict.sortPriceDesc,
-      'best-seller': dict.sortBestSeller
-    };
-    Array.from(sortSelect.options).forEach(opt => {
-      if (map[opt.value]) opt.textContent = map[opt.value];
-    });
-  }
-
-  // 4. إعادة رسم التبويبات والمنتجات والسلة إن وُجدت دوالها
-  if (typeof renderCategoryTabs === 'function') renderCategoryTabs();
-  if (typeof renderProducts === 'function') renderProducts();
-  if (typeof updateCartUI === 'function') updateCartUI();
-})();//     function toggleMobileMenu(forceState) {
+//     function toggleMobileMenu(forceState) {
 //   const drawer = document.getElementById('mobileDrawer');
 //   const backdrop = document.getElementById('mobileMenuBackdrop');
 //   const btn = document.getElementById('mobileMenuBtn');
