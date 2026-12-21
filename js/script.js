@@ -481,7 +481,7 @@
               badgeEn: row.badge_en || null,
               stock: stockObj,
               sizes: parsedSizes.length > 0 ? parsedSizes : [37, 38, 39, 40, 41],
-              image: (!row.image || isLocalImagePath || isMissingPlaceholder) ? fallbackCardImg : row.image
+              image: (!row.image || isMissingPlaceholder) ? fallbackCardImg : row.image
             };
           });
         }
