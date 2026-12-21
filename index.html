@@ -45,7 +45,20 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='95' fill='%23F6F4EB' stroke='%234A6B4B' stroke-width='2.5'/%3E%3Cg fill='none' stroke='%23234224' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 42 74 C 48 73, 55 71, 61 70 M 54 72 C 51 87, 47 102, 43 115 M 73 72 C 66 84, 57 93, 49 97 C 56 101, 63 111, 71 114' stroke-width='5.2'/%3E%3Cpath d='M 94 94 C 86 92, 77 99, 77 108 C 77 115, 84 116, 90 110 C 93 106, 95 100, 96 95 C 95 104, 95 112, 99 114' stroke-width='4.8'/%3E%3Cpath d='M 97 82 C 86 73, 76 74, 78 81 C 80 87, 91 85, 97 82 Z' stroke-width='3.6' fill='%23F6F4EB'/%3E%3Cpath d='M 99 82 C 110 73, 120 74, 118 81 C 116 87, 105 85, 99 82 Z' stroke-width='3.6' fill='%23F6F4EB'/%3E%3Ccircle cx='98' cy='82' r='3' fill='%23234224'/%3E%3Cpath d='M 96 84 C 93 91, 91 96, 89 101' stroke-width='3'/%3E%3Cpath d='M 100 84 C 103 92, 104 99, 103 106' stroke-width='3'/%3E%3Cpath d='M 108 93 C 109 103, 111 113, 115 114 C 120 114, 126 103, 129 93' stroke-width='4.8'/%3E%3Cpath d='M 144 93 C 135 93, 130 101, 131 109 C 132 115, 141 116, 148 111 C 154 106, 154 95, 144 93 Z M 151 100 C 155 101, 159 100, 162 98' stroke-width='4.8'/%3E%3C/g%3E%3Ctext x='100' y='140' text-anchor='middle' fill='%23234224' font-family='Arial,sans-serif' font-size='11.5' font-weight='600' letter-spacing='2.2'%3ESTEP IN STYLE%3C/text%3E%3C/svg%3E">
 
- <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ضمان ظهور سكشني لماذا نحن وتواصل معنا فوراً ومنع اختفائهما */
+    #features,
+    #features .how-reveal,
+    #features .how-step-card,
+    #contact,
+    #contact .how-reveal,
+    #contact .how-step-card {
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+    }
+  </style>
 </head>
 <body class="bg-kavo-creamLight text-kavo-charcoal antialiased selection:bg-kavo-green selection:text-kavo-cream">
 
@@ -64,105 +77,105 @@
 
   <!-- Navbar -->
   <header class="sticky top-0 z-40 bg-kavo-cream/95 backdrop-blur-md border-b border-kavo-green/15">
-  <div class="kavo-container">
-    <div class="flex items-center justify-between h-20 gap-4">
+    <div class="kavo-container">
+      <div class="flex items-center justify-between h-20 gap-4">
 
-      <!-- Brand Logo -->
-      <a href="#" id="brandLogoTrigger" onclick="handleLogoAdminTrigger(event)" class="order-2 md:order-1 flex items-center shrink-0 group focus:outline-none">
-        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-kavo-cream border-2 border-kavo-green/40 shadow-sm flex items-center justify-center p-1 group-hover:scale-105 smooth-transition shrink-0">
-          <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Kavo Logo">
-            <circle cx="100" cy="100" r="95" fill="#F6F4EB" stroke="#4A6B4B" stroke-width="2.5"/>
-            <g fill="none" stroke="#234224" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M 42 74 C 48 73, 55 71, 61 70 M 54 72 C 51 87, 47 102, 43 115 M 73 72 C 66 84, 57 93, 49 97 C 56 101, 63 111, 71 114" stroke-width="5.2"/>
-              <path d="M 94 94 C 86 92, 77 99, 77 108 C 77 115, 84 116, 90 110 C 93 106, 95 100, 96 95 C 95 104, 95 112, 99 114" stroke-width="4.8"/>
-              <path d="M 97 82 C 86 73, 76 74, 78 81 C 80 87, 91 85, 97 82 Z" stroke-width="3.6" fill="#F6F4EB"/>
-              <path d="M 99 82 C 110 73, 120 74, 118 81 C 116 87, 105 85, 99 82 Z" stroke-width="3.6" fill="#F6F4EB"/>
-              <circle cx="98" cy="82" r="3" fill="#234224"/>
-              <path d="M 96 84 C 93 91, 91 96, 89 101" stroke-width="3"/>
-              <path d="M 100 84 C 103 92, 104 99, 103 106" stroke-width="3"/>
-              <path d="M 108 93 C 109 103, 111 113, 115 114 C 120 114, 126 103, 129 93" stroke-width="4.8"/>
-              <path d="M 144 93 C 135 93, 130 101, 131 109 C 132 115, 141 116, 148 111 C 154 106, 154 95, 144 93 Z M 151 100 C 155 101, 159 100, 162 98" stroke-width="4.8"/>
-            </g>
-            <text x="100" y="140" text-anchor="middle" fill="#234224" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="600" letter-spacing="2.2">STEP IN STYLE</text>
-          </svg>
+        <!-- Brand Logo -->
+        <a href="#" id="brandLogoTrigger" onclick="handleLogoAdminTrigger(event)" class="order-2 md:order-1 flex items-center shrink-0 group focus:outline-none">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-kavo-cream border-2 border-kavo-green/40 shadow-sm flex items-center justify-center p-1 group-hover:scale-105 smooth-transition shrink-0">
+            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Kavo Logo">
+              <circle cx="100" cy="100" r="95" fill="#F6F4EB" stroke="#4A6B4B" stroke-width="2.5"/>
+              <g fill="none" stroke="#234224" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 42 74 C 48 73, 55 71, 61 70 M 54 72 C 51 87, 47 102, 43 115 M 73 72 C 66 84, 57 93, 49 97 C 56 101, 63 111, 71 114" stroke-width="5.2"/>
+                <path d="M 94 94 C 86 92, 77 99, 77 108 C 77 115, 84 116, 90 110 C 93 106, 95 100, 96 95 C 95 104, 95 112, 99 114" stroke-width="4.8"/>
+                <path d="M 97 82 C 86 73, 76 74, 78 81 C 80 87, 91 85, 97 82 Z" stroke-width="3.6" fill="#F6F4EB"/>
+                <path d="M 99 82 C 110 73, 120 74, 118 81 C 116 87, 105 85, 99 82 Z" stroke-width="3.6" fill="#F6F4EB"/>
+                <circle cx="98" cy="82" r="3" fill="#234224"/>
+                <path d="M 96 84 C 93 91, 91 96, 89 101" stroke-width="3"/>
+                <path d="M 100 84 C 103 92, 104 99, 103 106" stroke-width="3"/>
+                <path d="M 108 93 C 109 103, 111 113, 115 114 C 120 114, 126 103, 129 93" stroke-width="4.8"/>
+                <path d="M 144 93 C 135 93, 130 101, 131 109 C 132 115, 141 116, 148 111 C 154 106, 154 95, 144 93 Z M 151 100 C 155 101, 159 100, 162 98" stroke-width="4.8"/>
+              </g>
+              <text x="100" y="140" text-anchor="middle" fill="#234224" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="600" letter-spacing="2.2">STEP IN STYLE</text>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="order-3 md:order-2 hidden md:flex items-center justify-center flex-1 gap-8 font-semibold text-sm text-kavo-charcoal">
+          <a href="#features" id="navFeaturesLink" class="hover:text-kavo-green smooth-transition whitespace-nowrap flex items-center gap-1">Why Kavo?</a>
+          <a href="#collection" data-i18n="navCollection" class="hover:text-kavo-green smooth-transition whitespace-nowrap">Collection</a>
+          <a href="#contact" data-i18n="navContact" class="hover:text-kavo-green smooth-transition whitespace-nowrap">Contact Us</a>
+        </nav>
+
+        <!-- Actions: Language Switcher (Desktop) + Cart + Mobile Burger Menu -->
+        <div class="order-1 md:order-3 flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            type="button"
+            id="langToggleBtn"
+            onclick="toggleLanguage()"
+            class="hidden md:flex px-3.5 py-2 rounded-full border border-kavo-green/30 bg-white/80 hover:bg-kavo-green hover:text-kavo-cream text-kavo-green font-bold text-xs sm:text-sm items-center gap-1.5 smooth-transition shadow-xs cursor-pointer"
+            title="Switch Language / تغيير اللغة"
+          >
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span id="langToggleLabel">العربية</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleCart(true)"
+            class="order-2 md:order-1 relative px-4 py-2.5 rounded-full bg-kavo-green hover:bg-kavo-greenHover text-kavo-cream font-bold text-sm flex items-center gap-2 shadow-md smooth-transition cursor-pointer"
+          >
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span data-i18n="cartBtn" class="hidden sm:inline">Cart</span>
+            <span id="cartBadge" class="bg-kavo-cream text-kavo-green text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+          </button>
+
+          <!-- زر البرجر منيو (يظهر على الموبايل فقط بجانب السلة) -->
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            onclick="toggleMobileMenu()"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+            class="order-1 md:order-2 md:hidden w-10 h-10 rounded-full border border-kavo-green/30 bg-white/90 hover:bg-kavo-green hover:text-kavo-cream text-kavo-green flex items-center justify-center smooth-transition shadow-xs cursor-pointer"
+          >
+            <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+          </button>
         </div>
-      </a>
+      </div>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="order-3 md:order-2 hidden md:flex items-center justify-center flex-1 gap-8 font-semibold text-sm text-kavo-charcoal">
-        <a href="#features" id="navFeaturesLink" class="hover:text-kavo-green smooth-transition whitespace-nowrap flex items-center gap-1">Why Kavo?</a>
-        <a href="#collection" data-i18n="navCollection" class="hover:text-kavo-green smooth-transition whitespace-nowrap">Collection</a>
-        <a href="#contact" data-i18n="navContact" class="hover:text-kavo-green smooth-transition whitespace-nowrap">Contact Us</a>
-      </nav>
+      <!-- القائمة المنسدلة للموبايل -->
+      <div id="mobileMenuPanel" class="hidden md:hidden pb-4 pt-2 border-t border-kavo-green/10">
+        <div class="flex flex-col gap-2 bg-white/95 backdrop-blur-sm rounded-2xl p-3 border border-kavo-green/15 shadow-lg">
+          <a href="#features" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl font-bold text-sm text-kavo-charcoal hover:bg-kavo-sageLight hover:text-kavo-green smooth-transition flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-kavo-sage"></i>
+            <span data-i18n="navFeatures">Why Kavo?</span>
+          </a>
+          <a href="#collection" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl font-bold text-sm text-kavo-charcoal hover:bg-kavo-sageLight hover:text-kavo-green smooth-transition flex items-center gap-2">
+            <i data-lucide="footprints" class="w-4 h-4 text-kavo-sage"></i>
+            <span data-i18n="navCollection">Collection</span>
+          </a>
+          <a href="#contact" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl font-bold text-sm text-kavo-charcoal hover:bg-kavo-sageLight hover:text-kavo-green smooth-transition flex items-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4 text-kavo-sage"></i>
+            <span data-i18n="navContact">Contact Us</span>
+          </a>
 
-      <!-- Actions: Language Switcher (Desktop) + Cart + Mobile Burger Menu -->
-      <div class="order-1 md:order-3 flex items-center gap-2 sm:gap-3 shrink-0">
-        <button
-          type="button"
-          id="langToggleBtn"
-          onclick="toggleLanguage()"
-          class="hidden md:flex px-3.5 py-2 rounded-full border border-kavo-green/30 bg-white/80 hover:bg-kavo-green hover:text-kavo-cream text-kavo-green font-bold text-xs sm:text-sm items-center gap-1.5 smooth-transition shadow-xs cursor-pointer"
-          title="Switch Language / تغيير اللغة"
-        >
-          <i data-lucide="globe" class="w-4 h-4"></i>
-          <span id="langToggleLabel">العربية</span>
-        </button>
+          <div class="h-px bg-kavo-green/10 my-1"></div>
 
-        <button
-          type="button"
-          onclick="toggleCart(true)"
-          class="order-2 md:order-1 relative px-4 py-2.5 rounded-full bg-kavo-green hover:bg-kavo-greenHover text-kavo-cream font-bold text-sm flex items-center gap-2 shadow-md smooth-transition cursor-pointer"
-        >
-          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-          <span data-i18n="cartBtn" class="hidden sm:inline">Cart</span>
-          <span id="cartBadge" class="bg-kavo-cream text-kavo-green text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
-        </button>
-
-        <!-- زر البرجر منيو (يظهر على الموبايل فقط بجانب السلة) -->
-        <button
-          type="button"
-          id="mobileMenuBtn"
-          onclick="toggleMobileMenu()"
-          aria-label="Toggle Menu"
-          aria-expanded="false"
-          class="order-1 md:order-2 md:hidden w-10 h-10 rounded-full border border-kavo-green/30 bg-white/90 hover:bg-kavo-green hover:text-kavo-cream text-kavo-green flex items-center justify-center smooth-transition shadow-xs cursor-pointer"
-        >
-          <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
-        </button>
+          <!-- زر تغيير اللغة داخل البرجر منيو -->
+          <button
+            type="button"
+            onclick="toggleLanguage(); closeMobileMenu();"
+            class="w-full px-4 py-2.5 rounded-xl border border-kavo-green/25 bg-kavo-cream hover:bg-kavo-green hover:text-kavo-cream text-kavo-green font-bold text-sm flex items-center justify-center gap-2 smooth-transition cursor-pointer"
+          >
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span id="mobileLangToggleLabel">العربية</span>
+          </button>
+        </div>
       </div>
     </div>
-
-    <!-- القائمة المنسدلة للموبايل -->
-    <div id="mobileMenuPanel" class="hidden md:hidden pb-4 pt-2 border-t border-kavo-green/10">
-      <div class="flex flex-col gap-2 bg-white/95 backdrop-blur-sm rounded-2xl p-3 border border-kavo-green/15 shadow-lg">
-        <a href="#features" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl font-bold text-sm text-kavo-charcoal hover:bg-kavo-sageLight hover:text-kavo-green smooth-transition flex items-center gap-2">
-          <i data-lucide="sparkles" class="w-4 h-4 text-kavo-sage"></i>
-          <span data-i18n="navFeatures">Why Kavo?</span>
-        </a>
-        <a href="#collection" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl font-bold text-sm text-kavo-charcoal hover:bg-kavo-sageLight hover:text-kavo-green smooth-transition flex items-center gap-2">
-          <i data-lucide="footprints" class="w-4 h-4 text-kavo-sage"></i>
-          <span data-i18n="navCollection">Collection</span>
-        </a>
-        <a href="#contact" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl font-bold text-sm text-kavo-charcoal hover:bg-kavo-sageLight hover:text-kavo-green smooth-transition flex items-center gap-2">
-          <i data-lucide="message-circle" class="w-4 h-4 text-kavo-sage"></i>
-          <span data-i18n="navContact">Contact Us</span>
-        </a>
-
-        <div class="h-px bg-kavo-green/10 my-1"></div>
-
-        <!-- زر تغيير اللغة داخل البرجر منيو -->
-        <button
-          type="button"
-          onclick="toggleLanguage(); closeMobileMenu();"
-          class="w-full px-4 py-2.5 rounded-xl border border-kavo-green/25 bg-kavo-cream hover:bg-kavo-green hover:text-kavo-cream text-kavo-green font-bold text-sm flex items-center justify-center gap-2 smooth-transition cursor-pointer"
-        >
-          <i data-lucide="globe" class="w-4 h-4"></i>
-          <span id="mobileLangToggleLabel">العربية</span>
-        </button>
-      </div>
-    </div>
-  </div>
-</header>
+  </header>
 
   <!-- Hero Section -->
   <section class="relative overflow-hidden bg-gradient-to-b from-kavo-cream to-kavo-creamLight pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-kavo-green/10">
@@ -351,7 +364,7 @@
   </section>
 
   <!-- Horizontal Side-by-Side Footer -->
- <footer id="footer" class="bg-kavo-cream border-t border-kavo-green/15 py-7">
+  <footer id="footer" class="bg-kavo-cream border-t border-kavo-green/15 py-7">
     <div class="kavo-container">
       <div class="flex flex-row flex-wrap items-center justify-between gap-5">
         <a href="#" class="flex items-center group focus:outline-none" aria-label="Kavo Home">
@@ -679,76 +692,10 @@
     <i data-lucide="check" class="w-4 h-4"></i>
     <span id="toastMessage"></span>
   </div>
-    
-  <!-- Mobile Menu Backdrop -->
-<div
-  id="mobileMenuBackdrop"
-  onclick="toggleMobileMenu(false)"
-  class="fixed inset-0 z-40 bg-black/45 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-200 md:hidden"
-></div>
 
-<!-- Mobile Menu Drawer -->
-<!-- <aside
-  id="mobileDrawer"
-  aria-hidden="true"
-  class="fixed top-0 bottom-0 start-0 z-50 w-72 max-w-[82vw] bg-kavo-cream text-kavo-charcoal shadow-2xl border-e border-kavo-green/15 -translate-x-full rtl:translate-x-full transition-transform duration-300 ease-out md:hidden flex flex-col justify-between p-6"
->
-  <div>
-    <div class="flex items-center justify-between pb-5 border-b border-kavo-green/15">
-      <span class="font-bold text-lg text-kavo-green tracking-wide">KAVO</span>
-      <button
-        type="button"
-        aria-label="Close menu"
-        onclick="toggleMobileMenu(false)"
-        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-kavo-creamDark text-kavo-green hover:bg-kavo-green hover:text-kavo-cream smooth-transition"
-      >
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-    </div>
-
-    <nav class="mt-6 flex flex-col gap-2 text-base font-semibold">
-      <a
-        href="#why-kavo"
-        onclick="toggleMobileMenu(false)"
-        class="px-4 py-3 rounded-xl hover:bg-kavo-creamDark text-kavo-green smooth-transition"
-        data-i18n="nav_why"
-      >
-        Why Kavo?
-      </a>
-      <a
-        href="#collection"
-        onclick="toggleMobileMenu(false)"
-        class="px-4 py-3 rounded-xl hover:bg-kavo-creamDark text-kavo-green smooth-transition"
-        data-i18n="nav_collection"
-      >
-        Collection
-      </a>
-      <a
-        href="#contact"
-        onclick="toggleMobileMenu(false)"
-        class="px-4 py-3 rounded-xl hover:bg-kavo-creamDark text-kavo-green smooth-transition"
-        data-i18n="nav_contact"
-      >
-        Contact Us
-      </a>
-    </nav>
-  </div>
-
-  <div class="pt-5 border-t border-kavo-green/15 text-sm text-kavo-sage flex items-center justify-between">
-    <span>STEP IN STYLE</span>
-    <a
-      href="https://www.tiktok.com/"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="text-kavo-green font-semibold hover:underline"
-    >
-      TikTok
-    </a>
-  </div>
-</aside> -->
   <!-- Supabase JS Client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
- <script src="js/script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
