@@ -773,7 +773,7 @@
                   src="${product.image}"
                   alt="${name}"
                   onerror="this.onerror=null;this.src='${cardFallback}';"
-                  class="w-full h-full object-cover group-hover:scale-105 smooth-transition ${isSoldOut ? 'grayscale' : ''}"
+                  class="w-full h-full object-cover group-hover:scale-105 smooth-transition"
                 />
                 ${badge ? `<span class="absolute top-3.5 start-3.5 px-3 py-1 rounded-full bg-kavo-green text-kavo-cream text-[11px] font-bold shadow-xs">${badge}</span>` : ''}
                 ${stockBadgeHtml}
