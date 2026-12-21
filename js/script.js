@@ -595,6 +595,7 @@
       const mobileLangLabel = document.getElementById('mobileLangToggleLabel');
       if (mobileLangLabel) mobileLangLabel.textContent = t.langBtn;
       document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+    }
 
     // 8. CATEGORY TABS & CATALOG RENDERING
     function renderCategoryTabs() {
