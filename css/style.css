@@ -1,4 +1,7 @@
 /* Typography switching based on layout direction (RTL for Arabic, LTR for English) */
+:root {
+  color-scheme: only light;
+}
 body {
   font-family: 'Cairo', sans-serif;
 }
