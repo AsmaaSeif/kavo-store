@@ -247,3 +247,32 @@
         animation: none !important;
       }
     }
+
+
+
+/* إصلاح وضوح اللوجو في وضع Dark Mode  */
+@media (prefers-color-scheme: dark) {
+#brandLogoTrigger > div,
+footer a[aria-label="Kavo Home"] > div {
+background-color: #F6F4EB !important;
+border-color: #4A6B4B !important;
+}
+
+#brandLogoTrigger svg circle,
+footer a[aria-label="Kavo Home"] svg circle {
+fill: #F6F4EB !important;
+stroke: #234224 !important;
+}
+
+#brandLogoTrigger svg g,
+footer a[aria-label="Kavo Home"] svg g {
+stroke: #234224 !important;
+}
+
+#brandLogoTrigger svg text,
+footer a[aria-label="Kavo Home"] svg text {
+fill: #234224 !important;
+}
+}
+
+
