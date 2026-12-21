@@ -3,7 +3,7 @@ body {
   font-family: 'Cairo', sans-serif;
 }
 
-body {
+html[dir="ltr"] body {
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
@@ -247,3 +247,52 @@ body {
     animation: none !important;
   }
 }
+
+/* إصلاح وضوح اللوجو في وضع Dark Mode */
+@media (prefers-color-scheme: dark) {
+  #brandLogoTrigger,
+  #brandLogoTrigger > div,
+  footer a[aria-label="Kavo Home"],
+  footer a[aria-label="Kavo Home"] > div {
+    background-color: #F6F4EB !important;
+    border-color: #4A6B4B !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    color-scheme: light !important;
+    forced-color-adjust: none !important;
+  }
+
+  #brandLogoTrigger svg,
+  #brandLogoTrigger svg *,
+  footer a[aria-label="Kavo Home"] svg,
+  footer a[aria-label="Kavo Home"] svg * {
+    filter: none !important;
+    -webkit-filter: none !important;
+    color-scheme: light !important;
+    forced-color-adjust: none !important;
+  }
+
+  #brandLogoTrigger svg circle,
+  footer a[aria-label="Kavo Home"] svg circle {
+    fill: #F6F4EB !important;
+    stroke: #234224 !important;
+  }
+
+  #brandLogoTrigger svg path,
+  footer a[aria-label="Kavo Home"] svg path {
+    stroke: #234224 !important;
+  }
+
+  #brandLogoTrigger svg g,
+  footer a[aria-label="Kavo Home"] svg g {
+    stroke: #234224 !important;
+  }
+
+  #brandLogoTrigger svg text,
+  footer a[aria-label="Kavo Home"] svg text {
+    fill: #234224 !important;
+    opacity: 1 !important;
+  }
+}
+
+
