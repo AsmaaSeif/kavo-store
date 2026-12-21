@@ -1602,8 +1602,57 @@ if (!saved) {
       }, 3500);
     }
 
-//////menu toggle
-//     function toggleMobileMenu(forceState) {
+// الصقي هذا الكود في نهاية js/script.js (أو جربيه في Console) لفحص المفاتيح وتطبيق الترجمة
+(function fixArabicTranslation() {
+  if (typeof TRANSLATIONS === 'undefined') {
+    console.warn('TRANSLATIONS غير معرّف');
+    return;
+  }
+
+  const lang = typeof currentLang !== 'undefined' ? currentLang : document.documentElement.lang;
+  const dict = TRANSLATIONS[lang] || TRANSLATIONS.ar;
+
+  // 1. فحص مفاتيح data-i18n غير الموجودة في القاموس
+  const missingKeys = new Set();
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (key && !(key in dict)) {
+      missingKeys.add(key);
+    } else if (key && dict[key] != null) {
+      el.textContent = dict[key];
+    }
+  });
+
+  if (missingKeys.size > 0) {
+    console.warn('مفاتيح data-i18n غير موجودة في TRANSLATIONS.' + lang + ':', Array.from(missingKeys));
+  }
+
+  // 2. تحديث placeholder البحث
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput && dict.searchPlaceholder) {
+    searchInput.placeholder = dict.searchPlaceholder;
+  }
+
+  // 3. تحديث خيارات الترتيب
+  const sortSelect = document.getElementById('sortSelect');
+  if (sortSelect) {
+    sortSelect.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    const map = {
+      all: dict.sortAllSneakers,
+      'price-asc': dict.sortPriceAsc,
+      'price-desc': dict.sortPriceDesc,
+      'best-seller': dict.sortBestSeller
+    };
+    Array.from(sortSelect.options).forEach(opt => {
+      if (map[opt.value]) opt.textContent = map[opt.value];
+    });
+  }
+
+  // 4. إعادة رسم التبويبات والمنتجات والسلة إن وُجدت دوالها
+  if (typeof renderCategoryTabs === 'function') renderCategoryTabs();
+  if (typeof renderProducts === 'function') renderProducts();
+  if (typeof updateCartUI === 'function') updateCartUI();
+})();//     function toggleMobileMenu(forceState) {
 //   const drawer = document.getElementById('mobileDrawer');
 //   const backdrop = document.getElementById('mobileMenuBackdrop');
 //   const btn = document.getElementById('mobileMenuBtn');
