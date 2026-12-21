@@ -727,7 +727,8 @@
           return bAr.includes('الأكثر مبيعاً') || bEn === 'best seller';
         });
       }
-
+      // المنتجات المتوفرة فوق والخلصانة تحت
+      filtered.sort((a, b) => (getTotalStock(a) <= 0) - (getTotalStock(b) <= 0));
       if (filtered.length === 0) {
         grid.innerHTML = '';
         emptyState.classList.remove('hidden');
