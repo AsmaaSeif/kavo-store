@@ -809,6 +809,41 @@ async function submitOrder(event) {
     }, 5000);
   }
   showToast(t.orderDoneToast);
+
+
+function showTemporaryOrderStatus() {
+  const banner = document.getElementById('orderConfirmationBanner');
+  const titleEl = document.getElementById('orderConfirmationTitle');
+  const textEl = document.getElementById('orderConfirmationText');
+  if (!banner || !textEl) return;
+
+  const isAr = typeof currentLang !== 'undefined' && currentLang === 'ar';
+  if (titleEl) {
+    titleEl.textContent = isAr ? 'الأوردر تحت التنفيذ' : 'Your order is in progress';
+    titleEl.style.color = '#F6F4EB';
+    titleEl.style.opacity = '1';
+  }
+
+  textEl.textContent = isAr
+    ? 'سوف يتم التواصل معك على الواتساب لإتمام الأوردر'
+    : 'You will be contacted on WhatsApp to complete the order';
+  textEl.style.color = '#F6F4EB';
+  textEl.style.opacity = '1';
+
+  banner.classList.remove('hidden');
+  banner.classList.add('flex');
+  if (window.lucide) lucide.createIcons();
+
+  if (typeof TRANSLATIONS !== 'undefined' && typeof showToast === 'function') {
+    showToast(TRANSLATIONS[currentLang]?.orderDoneToast || textEl.textContent);
+  }
+
+  clearTimeout(orderBannerTimeout);
+  orderBannerTimeout = setTimeout(() => {
+    banner.classList.add('hidden');
+    banner.classList.remove('flex');
+  }, 5000);
+}
 }
 
 function showToast(msg) {
