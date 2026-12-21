@@ -542,7 +542,38 @@
       }, 1500);
     }
 
-    // 7. LANGUAGE SWITCHING (AR <-> EN)
+// 7. LANGUAGE SWITCHING (AR <-> EN) & MOBILE MENU
+    function toggleMobileMenu() {
+      const panel = document.getElementById('mobileMenuPanel');
+      const btn = document.getElementById('mobileMenuBtn');
+      const icon = document.getElementById('mobileMenuIcon');
+      if (!panel) return;
+
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+        if (icon) icon.setAttribute('data-lucide', 'x');
+      } else {
+        panel.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (icon) icon.setAttribute('data-lucide', 'menu');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeMobileMenu() {
+      const panel = document.getElementById('mobileMenuPanel');
+      const btn = document.getElementById('mobileMenuBtn');
+      const icon = document.getElementById('mobileMenuIcon');
+      if (!panel) return;
+
+      panel.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (icon) icon.setAttribute('data-lucide', 'menu');
+      if (window.lucide) lucide.createIcons();
+    }
+
     function toggleLanguage() {
       currentLang = currentLang === 'ar' ? 'en' : 'ar';
       applyLanguage();
@@ -561,53 +592,9 @@
 
       document.getElementById('announcementText').textContent = t.announcement;
       document.getElementById('langToggleLabel').textContent = t.langBtn;
+      const mobileLangLabel = document.getElementById('mobileLangToggleLabel');
+      if (mobileLangLabel) mobileLangLabel.textContent = t.langBtn;
       document.getElementById('searchInput').placeholder = t.searchPlaceholder;
-      const waBtn = document.getElementById('contactWhatsappBtn');
-      if (waBtn) {
-        waBtn.href = `https://wa.me/${KAVO_WHATSAPP_NUMBER}`;
-      }
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (t[key]) {
-          el.textContent = t[key];
-        }
-      });
-
-      renderKavoWordmarks();
-    }
-
-    function buildKavoInlineLogoBadgeHTML(sizeEm = '1.25em') {
-      return `
-        <span dir="ltr" class="kavo-wordmark text-kavo-green align-middle mx-1" style="font-size: ${sizeEm};">
-          <span>K</span><span class="kavo-a-bow">a<svg viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M 32 22 C 20 10, 6 12, 9 20 C 12 27, 25 25, 32 22 Z" stroke-width="4.2" fill="#F6F4EB"/>
-            <path d="M 32 22 C 44 10, 58 12, 55 20 C 52 27, 39 25, 32 22 Z" stroke-width="4.2" fill="#F6F4EB"/>
-            <circle cx="32" cy="22" r="3.4" fill="currentColor" stroke="none"/>
-            <path d="M 30 24 L 25 31" stroke-width="3.2"/>
-            <path d="M 34 24 L 38 31" stroke-width="3.2"/>
-          </svg></span><span>vo</span>
-        </span>
-      `;
-    }
-
-    function renderKavoWordmarks() {
-      const featuresHeadingEl = document.getElementById('featuresTitleHeading');
-      const navFeaturesLinkEl = document.getElementById('navFeaturesLink');
-
-      if (navFeaturesLinkEl) {
-        navFeaturesLinkEl.innerHTML = currentLang === 'ar'
-          ? 'لماذا تختارنا؟'
-          : `Why ${buildKavoInlineLogoBadgeHTML('1.35em')}?`;
-      }
-
-      if (featuresHeadingEl) {
-        const inlineKavo = buildKavoInlineLogoBadgeHTML('1.25em');
-        featuresHeadingEl.innerHTML = currentLang === 'ar'
-          ? `ليه تطلب أسنيكرز من ${inlineKavo}؟`
-          : `Why Shop Sneakers at ${inlineKavo}?`;
-      }
-    }
 
     // 8. CATEGORY TABS & CATALOG RENDERING
     function renderCategoryTabs() {
