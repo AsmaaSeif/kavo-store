@@ -1,95 +1,322 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Kavo | الإدارة</title>
 <style>
-:root{--g:#234022;--c:#faf9f5}
-body{margin:0;background:var(--c);color:#222;font:16px/1.6 system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding:16px}
-h1,h2{color:var(--g)}
-input,select,button{font:inherit;padding:8px 10px;border:1px solid #bbb;border-radius:8px}
-button{background:var(--g);color:#fff;border:0;cursor:pointer}
-.row{border-bottom:1px solid #ddd;padding:14px 0}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.sz input{width:52px}
+:root{
+  --g:#234022;
+  --g-soft:#eef3ed;
+  --c:#faf9f5;
+  --card:#ffffff;
+  --ink:#1f241f;
+  --muted:#636b63;
+  --line:#e3e5de;
+  --warn-bg:#fff6e5;
+  --warn-fg:#8a5300;
+  --ok-bg:#e8f5ec;
+  --ok-fg:#1b6b3a;
+  --bad-bg:#fdecec;
+  --bad-fg:#9e2a2b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--c);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1040px;margin:auto;padding:28px 18px 60px}
+
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+h1{margin:0;color:var(--g);font-size:26px;letter-spacing:-.2px}
+h2{margin:0;color:var(--g);font-size:18px}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.login-card{max-width:440px;margin:48px auto;padding:26px}
+.stack{display:flex;flex-direction:column;gap:12px}
+
+input,select,button{font:inherit;border-radius:10px;border:1px solid #cfd4cb;padding:9px 12px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid rgba(35,64,34,.22);border-color:var(--g)}
+button{background:var(--g);color:#fff;border:1px solid var(--g);cursor:pointer;font-weight:600;transition:.15s}
+button:hover{filter:brightness(1.08)}
+button.ghost{background:#fff;color:var(--g);border-color:#c8d1c7}
+button.active{background:var(--g);color:#fff;border-color:var(--g)}
+button.ghost:not(.active):hover{background:var(--g-soft)}
+
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters input{min-width:220px}
+
+#msg{margin:0 0 14px;border-radius:10px;font-size:14px;font-weight:600}
+#msg:not(:empty){padding:10px 14px;background:var(--g-soft);color:var(--g);border:1px solid #c7d5c6}
+#msg.err{background:var(--bad-bg)!important;color:var(--bad-fg)!important;border-color:#f3c4c4!important}
+
+.order-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}
+.order-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.order-id{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.code{font-weight:700;font-size:16px;color:var(--ink)}
+.total{background:var(--g-soft);color:var(--g);font-weight:700;padding:3px 10px;border-radius:999px;font-size:13px}
+
+.badge{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.st-pending_deposit{background:var(--warn-bg);color:var(--warn-fg)}
+.st-completed{background:var(--ok-bg);color:var(--ok-fg)}
+.st-rejected{background:var(--bad-bg);color:var(--bad-fg)}
+
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 14px;font-size:14px}
+.meta-item{color:var(--muted)}
+.meta-item strong{color:var(--ink);font-weight:600}
+.items-box{background:var(--c);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.note{font-size:13px;color:#7a4b00;background:#fffaf0;border-right:3px solid #d49b35;padding:6px 10px;border-radius:6px}
+.order-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:4px}
+
+.prod-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.prod-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.prod-title{font-weight:700;font-size:16px;color:var(--ink)}
+.prod-desc{color:var(--muted);font-size:13px}
+
+.sz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-bottom:12px}
+.sz-cell{display:flex;flex-direction:column;gap:4px;background:var(--c);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.sz-cell.zero{border-color:#efc2c2;background:#fff7f7;color:var(--bad-fg)}
+.sz-cell input{width:100%;padding:6px 8px;text-align:center;font-weight:700}
+
+.empty{text-align:center;color:var(--muted);padding:32px 16px}
 [hidden]{display:none!important}
 </style>
 </head>
-<body><main>
-<h1>Kavo الإدارة</h1>
-<div id="login" class="bar">
-  <input id="email" type="email" placeholder="الإيميل" dir="ltr">
-  <input id="pass" type="password" placeholder="كلمة السر" dir="ltr">
-  <button id="in">دخول</button>
-</div>
-<p id="msg" role="status"></p>
-<div id="app" hidden>
-  <div class="bar"><button id="tabO">الأوردرات</button><button id="tabP">المخزون</button><button id="out">خروج</button></div>
-  <div id="list"></div>
-</div>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <h1>Kavo الإدارة</h1>
+      <p class="sub">إدارة الأوردرات وتحديث مخزون المقاسات</p>
+    </div>
+    <div id="nav" class="bar" hidden>
+      <button id="tabO" class="ghost active">الأوردرات</button>
+      <button id="tabP" class="ghost">المخزون</button>
+      <button id="out" class="ghost">خروج</button>
+    </div>
+  </div>
+
+  <div id="login" class="card login-card">
+    <h2 style="margin-bottom:6px">تسجيل الدخول</h2>
+    <p class="sub" style="margin-bottom:16px">ادخل بحساب الإدارة لمتابعة الطلبات</p>
+    <div class="stack">
+      <input id="email" type="email" placeholder="الإيميل" dir="ltr" autocomplete="username">
+      <input id="pass" type="password" placeholder="كلمة السر" dir="ltr" autocomplete="current-password">
+      <button id="in">دخول</button>
+    </div>
+  </div>
+
+  <p id="msg" role="status"></p>
+
+  <div id="app" hidden>
+    <div id="list"></div>
+  </div>
 </main>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <script>
 const db = supabase.createClient('https://zfldkwvecauzhsijenkn.supabase.co', 'sb_publishable_cUgHXBxZJHzoyg7iJPuqNw_c_zwQPvS');
 const $ = id => document.getElementById(id);
-// textContent فقط: بيانات العملاء متتشغلش كـ HTML
-const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
-const say = t => $('msg').textContent = t;
+
+const el = (tag, text, cls) => {
+  const e = document.createElement(tag);
+  if (text != null) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+};
+
+const say = (t, isErr = false) => {
+  const m = $('msg');
+  m.textContent = t;
+  m.classList.toggle('err', !!isErr && !!t);
+};
+
+const STATUS_LABELS = {
+  pending_deposit: 'مستني العربون',
+  completed: 'العربون وصل',
+  rejected: 'ملغي'
+};
+
+let cachedOrders = [];
+let activeTab = 'orders';
+
+function setTab(tab) {
+  activeTab = tab;
+  $('tabO').classList.toggle('active', tab === 'orders');
+  $('tabP').classList.toggle('active', tab === 'products');
+}
 
 async function save(table, values, id) {
   const { data, error } = await db.from(table).update(values).eq('id', id).select('id');
-  say(error || !data.length ? 'متحفظش. اتأكد من الصلاحيات.' : 'اتحفظ');
+  if (error || !data.length) return say('متحفظش. اتأكد من الصلاحيات.', true);
+  say('تم الحفظ بنجاح');
+}
+
+function renderOrdersList(rows) {
+  const container = $('ordersRows');
+  const cards = rows.map(o => {
+    const card = el('div', null, 'order-card');
+
+    const head = el('div', null, 'order-head');
+    const idGroup = el('div', null, 'order-id');
+    idGroup.append(
+      el('span', o.order_code || 'بدون كود', 'code'),
+      el('span', `${o.total} ج.م`, 'total')
+    );
+    const badge = el('span', STATUS_LABELS[o.status] || o.status, `badge st-${o.status}`);
+    head.append(idGroup, badge);
+
+    const meta = el('div', null, 'meta');
+    const addMeta = (label, val) => {
+      const item = el('div', null, 'meta-item');
+      item.append(el('strong', label + ': '), document.createTextNode(val || '—'));
+      meta.append(item);
+    };
+    addMeta('العميل', o.customer_name);
+    addMeta('الموبايل', o.customer_phone);
+    addMeta('الإيميل', o.customer_email);
+    addMeta('العنوان', `${o.governorate || ''} - ${o.address || ''}`);
+
+    const itemsText = (o.items || [])
+      .map(i => `${i.name} · مقاس ${i.size}${i.description ? ` (${i.description})` : ''}`)
+      .join(' | ');
+    const itemsBox = el('div', null, 'items-box');
+    itemsBox.append(el('strong', 'المنتجات: '), document.createTextNode(itemsText || 'لا يوجد'));
+
+    const foot = el('div', null, 'order-foot');
+    const dateTxt = o.created_at ? new Date(o.created_at).toLocaleString('ar-EG') : '';
+    foot.append(el('span', dateTxt, 'sub'));
+
+    const statusWrap = el('div', null, 'bar');
+    statusWrap.append(el('label', 'تغيير الحالة:', 'sub'));
+    const s = el('select');
+    Object.entries(STATUS_LABELS).forEach(([v, t]) => {
+      s.add(new Option(t, v, false, v === o.status));
+    });
+    s.onchange = () => {
+      o.status = s.value;
+      badge.textContent = STATUS_LABELS[s.value] || s.value;
+      badge.className = `badge st-${s.value}`;
+      save('orders', { status: s.value }, o.id);
+    };
+    statusWrap.append(s);
+    foot.append(statusWrap);
+
+    card.append(head, meta, itemsBox);
+    if (o.notes) card.append(el('div', `ملاحظات: ${o.notes}`, 'note'));
+    card.append(foot);
+    return card;
+  });
+
+  container.replaceChildren(...(cards.length ? cards : [el('div', 'مفيش أوردرات مطابقة للبحث.', 'empty')]));
 }
 
 async function orders() {
+  setTab('orders');
   const { data, error } = await db.from('orders').select('*').order('created_at', { ascending: false }).limit(100);
-  if (error) return say(error.message);
-  $('list').replaceChildren(el('h2', 'آخر الأوردرات'), ...data.map(o => {
-    const box = el('div', null, 'row');
-    box.append(
-      el('strong', `${o.order_code} | ${o.total} ج.م`),
-      el('div', `${o.customer_name} | ${o.customer_phone} | ${o.customer_email}`),
-      el('div', `${o.governorate} - ${o.address}`),
-      el('div', (o.items || []).map(i => `${i.name} مقاس ${i.size} (${i.description || ''})`).join('، ')),
-      el('div', o.notes || ''));
-    const s = el('select');
-    [['pending_deposit','مستني العربون'],['completed','العربون وصل'],['rejected','ملغي']]
-      .forEach(([v, t]) => s.add(new Option(t, v, false, v === o.status)));
-    s.onchange = () => save('orders', { status: s.value }, o.id);
-    box.append(s);
-    return box;
-  }));
+  if (error) return say(error.message, true);
+  cachedOrders = data || [];
+
+  const toolbar = el('div', null, 'toolbar');
+  toolbar.append(el('h2', `آخر الأوردرات (${cachedOrders.length})`));
+
+  const filters = el('div', null, 'filters');
+  const search = el('input');
+  search.type = 'search';
+  search.placeholder = 'ابحث بالكود، الاسم، أو الموبايل...';
+
+  const filterStatus = el('select');
+  filterStatus.add(new Option('كل الحالات', 'all'));
+  Object.entries(STATUS_LABELS).forEach(([v, t]) => filterStatus.add(new Option(t, v)));
+
+  const applyFilter = () => {
+    const q = search.value.trim().toLowerCase();
+    const st = filterStatus.value;
+    const filtered = cachedOrders.filter(o => {
+      const matchSt = st === 'all' || o.status === st;
+      const hay = `${o.order_code || ''} ${o.customer_name || ''} ${o.customer_phone || ''}`.toLowerCase();
+      return matchSt && (!q || hay.includes(q));
+    });
+    renderOrdersList(filtered);
+  };
+
+  search.oninput = applyFilter;
+  filterStatus.onchange = applyFilter;
+
+  filters.append(search, filterStatus);
+  toolbar.append(filters);
+
+  const rowsWrap = el('div');
+  rowsWrap.id = 'ordersRows';
+
+  $('list').replaceChildren(toolbar, rowsWrap);
+  renderOrdersList(cachedOrders);
 }
 
 async function products() {
+  setTab('products');
   const { data, error } = await db.from('products').select('id,name_en,desc_en,stock').order('id');
-  if (error) return say(error.message);
-  $('list').replaceChildren(el('h2', 'المخزون (0 = خلصان)'), ...data.map(p => {
-    const box = el('div', null, 'row'), bar = el('div', null, 'bar sz');
-    const inputs = Object.entries(p.stock || {}).map(([size, qty]) => {
-      const label = el('label', size + ' '), n = el('input');
-      n.type = 'number'; n.min = 0; n.value = qty;
-      label.append(n); bar.append(label);
-      return [size, n];
+  if (error) return say(error.message, true);
+
+  const head = el('div', null, 'toolbar');
+  head.append(el('h2', 'إدارة المخزون'), el('span', '0 = خلصان (متعلم بالأحمر)', 'sub'));
+
+  const cards = (data || []).map(p => {
+    const card = el('div', null, 'prod-card');
+    const pHead = el('div', null, 'prod-head');
+    pHead.append(el('div', p.name_en, 'prod-title'), el('div', p.desc_en || '', 'prod-desc'));
+
+    const grid = el('div', null, 'sz-grid');
+    const entries = Object.entries(p.stock || {});
+    const inputs = entries.map(([size, qty]) => {
+      const num = Math.max(0, parseInt(qty) || 0);
+      const cell = el('label', null, `sz-cell${num === 0 ? ' zero' : ''}`);
+      const inp = el('input');
+      inp.type = 'number';
+      inp.min = 0;
+      inp.value = num;
+      inp.oninput = () => {
+        const v = Math.max(0, parseInt(inp.value) || 0);
+        cell.classList.toggle('zero', v === 0);
+      };
+      cell.append(el('span', `مقاس ${size}`), inp);
+      grid.append(cell);
+      return [size, inp];
     });
-    const b = el('button', 'حفظ');
-    b.onclick = () => save('products', { stock: Object.fromEntries(inputs.map(([s, n]) => [s, Math.max(0, parseInt(n.value) || 0)])) }, p.id);
-    bar.append(b);
-    box.append(el('strong', `${p.name_en} - ${p.desc_en || ''}`), bar);
-    return box;
-  }));
+
+    const saveBtn = el('button', 'حفظ المخزون');
+    saveBtn.onclick = () => {
+      const nextStock = Object.fromEntries(
+        inputs.map(([s, inp]) => [s, Math.max(0, parseInt(inp.value) || 0)])
+      );
+      save('products', { stock: nextStock }, p.id);
+    };
+
+    card.append(pHead, grid, saveBtn);
+    return card;
+  });
+
+  $('list').replaceChildren(head, ...cards);
 }
 
 function show(session) {
-  $('login').hidden = !!session; $('app').hidden = !session;
-  if (session) orders(); else $('list').replaceChildren();
+  $('login').hidden = !!session;
+  $('nav').hidden = !session;
+  $('app').hidden = !session;
+  if (session) orders();
+  else $('list').replaceChildren();
 }
+
 $('in').onclick = async () => {
-  const { data, error } = await db.auth.signInWithPassword({ email: $('email').value.trim(), password: $('pass').value });
-  if (error) return say('الإيميل أو كلمة السر غلط');
-  say(''); $('pass').value = ''; show(data.session);
+  const { data, error } = await db.auth.signInWithPassword({
+    email: $('email').value.trim(),
+    password: $('pass').value
+  });
+  if (error) return say('الإيميل أو كلمة السر غلط', true);
+  say('');
+  $('pass').value = '';
+  show(data.session);
 };
 $('out').onclick = async () => { await db.auth.signOut(); show(null); };
 $('tabO').onclick = () => { say(''); orders(); };
