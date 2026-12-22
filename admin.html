@@ -74,6 +74,10 @@ button.ghost:not(.active):hover{background:var(--g-soft)}
 .prod-title{font-weight:700;font-size:16px;color:var(--ink)}
 .prod-desc{color:var(--muted);font-size:13px}
 
+.add-box{background:var(--card);border:1px dashed #9eb39d;border-radius:14px;padding:18px;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.field{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+
 .sz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-bottom:12px}
 .sz-cell{display:flex;flex-direction:column;gap:4px;background:var(--c);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
 .sz-cell.zero{border-color:#efc2c2;background:#fff7f7;color:var(--bad-fg)}
@@ -137,6 +141,8 @@ const STATUS_LABELS = {
   completed: 'العربون وصل',
   rejected: 'ملغي'
 };
+
+const DEFAULT_SIZES = ['36','37','38','39','40','41','42','43','44','45'];
 
 let cachedOrders = [];
 let activeTab = 'orders';
@@ -254,6 +260,81 @@ async function orders() {
   renderOrdersList(cachedOrders);
 }
 
+function buildAddProductBox() {
+  const box = el('div', null, 'add-box');
+  const head = el('div', null, 'toolbar');
+  head.style.marginBottom = '0';
+  head.append(el('h2', 'إضافة منتج جديد'));
+  const toggleBtn = el('button', '+ إضافة منتج', 'ghost');
+
+  const panel = el('div');
+  panel.hidden = true;
+  panel.style.marginTop = '14px';
+
+  const makeField = (labelText, placeholder, type = 'text', dir = '') => {
+    const f = el('label', null, 'field');
+    const inp = el('input');
+    inp.type = type;
+    inp.placeholder = placeholder;
+    if (dir) inp.dir = dir;
+    f.append(el('span', labelText), inp);
+    return [f, inp];
+  };
+
+  const [fName, inpName] = makeField('اسم المنتج (إنجليزي)', 'مثال: Nike Dunk Low', 'text', 'ltr');
+  const [fDesc, inpDesc] = makeField('اللون / الوصف', 'مثال: Panda White Black');
+  const [fPrice, inpPrice] = makeField('السعر (ج.م)', 'مثال: 1500', 'number', 'ltr');
+  inpPrice.min = 0;
+  const [fImg, inpImg] = makeField('رابط الصورة (اختياري)', 'https://...', 'url', 'ltr');
+
+  const grid = el('div', null, 'form-grid');
+  grid.append(fName, fDesc, fPrice, fImg);
+
+  const szGrid = el('div', null, 'sz-grid');
+  const sizeInputs = DEFAULT_SIZES.map(sz => {
+    const cell = el('label', null, 'sz-cell zero');
+    const inp = el('input');
+    inp.type = 'number';
+    inp.min = 0;
+    inp.value = 0;
+    inp.oninput = () => cell.classList.toggle('zero', (parseInt(inp.value) || 0) === 0);
+    cell.append(el('span', `مقاس ${sz}`), inp);
+    szGrid.append(cell);
+    return [sz, inp];
+  });
+
+  const submitBtn = el('button', 'إضافة المنتج للمخزون');
+  submitBtn.onclick = async () => {
+    const name_en = inpName.value.trim();
+    const desc_en = inpDesc.value.trim();
+    const price = Math.max(0, Number(inpPrice.value) || 0);
+    const image_url = inpImg.value.trim() || null;
+    if (!name_en) return say('اكتب اسم المنتج الأول.', true);
+
+    const stock = Object.fromEntries(
+      sizeInputs.map(([sz, inp]) => [sz, Math.max(0, parseInt(inp.value) || 0)])
+    );
+
+    submitBtn.disabled = true;
+    const payload = { name_en, desc_en, price, stock };
+    if (image_url) payload.image_url = image_url;
+
+    const { error } = await db.from('products').insert(payload);
+    submitBtn.disabled = false;
+    if (error) return say('متضافش: ' + error.message, true);
+
+    say('تم إضافة المنتج بنجاح');
+    products();
+  };
+
+  panel.append(el('span', 'البيانات الأساسية', 'sub'), grid, el('span', 'كميات المقاسات', 'sub'), szGrid, submitBtn);
+  toggleBtn.onclick = () => { panel.hidden = !panel.hidden; };
+
+  head.append(toggleBtn);
+  box.append(head, panel);
+  return box;
+}
+
 async function products() {
   setTab('products');
   const { data, error } = await db.from('products').select('id,name_en,desc_en,stock').order('id');
@@ -261,6 +342,8 @@ async function products() {
 
   const head = el('div', null, 'toolbar');
   head.append(el('h2', 'إدارة المخزون'), el('span', '0 = خلصان (متعلم بالأحمر)', 'sub'));
+
+  const addBox = buildAddProductBox();
 
   const cards = (data || []).map(p => {
     const card = el('div', null, 'prod-card');
@@ -297,7 +380,7 @@ async function products() {
     return card;
   });
 
-  $('list').replaceChildren(head, ...cards);
+  $('list').replaceChildren(head, addBox, ...cards);
 }
 
 function show(session) {
