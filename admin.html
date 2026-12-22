@@ -281,6 +281,79 @@ function buildAddProductBox() {
     return [f, inp];
   };
 
+  const [fNameEn, inpNameEn] = makeField('اسم المنتج (إنجليزي)', 'مثال: Air Force', 'text', 'ltr');
+  const [fNameAr, inpNameAr] = makeField('اسم المنتج (عربي)', 'مثال: إير فورس');
+  const [fDescEn, inpDescEn] = makeField('اللون / الوصف (إنجليزي)', 'مثال: White', 'text', 'ltr');
+  const [fDescAr, inpDescAr] = makeField('اللون / الوصف (عربي)', 'مثال: أبيض');
+  const [fCat, inpCat] = makeField('التصنيف', 'مثال: Running', 'text', 'ltr');
+  const [fPrice, inpPrice] = makeField('السعر (ج.م)', 'مثال: 1000', 'number', 'ltr');
+  inpPrice.min = 0;
+  const [fImg, inpImg] = makeField('مسار الصورة (اختياري)', '/images/kavo-01.jpg', 'text', 'ltr');
+
+  const grid = el('div', null, 'form-grid');
+  grid.append(fNameEn, fNameAr, fDescEn, fDescAr, fCat, fPrice, fImg);
+
+  const szGrid = el('div', null, 'sz-grid');
+  const sizeInputs = DEFAULT_SIZES.map(sz => {
+    const cell = el('label', null, 'sz-cell zero');
+    const inp = el('input');
+    inp.type = 'number';
+    inp.min = 0;
+    inp.value = 0;
+    inp.oninput = () => cell.classList.toggle('zero', (parseInt(inp.value) || 0) === 0);
+    cell.append(el('span', `مقاس ${sz}`), inp);
+    szGrid.append(cell);
+    return [sz, inp];
+  });
+
+  const submitBtn = el('button', 'إضافة المنتج للمخزون');
+  submitBtn.onclick = async () => {
+    const name_en = inpNameEn.value.trim();
+    const name_ar = inpNameAr.value.trim() || name_en;
+    const desc_en = inpDescEn.value.trim();
+    const desc_ar = inpDescAr.value.trim() || desc_en;
+    const category = inpCat.value.trim() || 'Running';
+    const price = Math.max(0, Number(inpPrice.value) || 0);
+    const image = inpImg.value.trim() || '/images/kavo-01.jpg';
+    if (!name_en) return say('اكتب اسم المنتج الأول.', true);
+
+    const stock = Object.fromEntries(
+      sizeInputs.map(([sz, inp]) => [sz, Math.max(0, parseInt(inp.value) || 0)])
+    );
+
+    const slug = `${name_en}-${desc_en}`
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'product';
+    const id = `${slug}-${Date.now().toString().slice(-4)}`;
+
+    submitBtn.disabled = true;
+    const { error } = await db.from('products').insert({
+      id,
+      category,
+      name_en,
+      name_ar,
+      desc_en,
+      desc_ar,
+      price,
+      image,
+      stock
+    });
+    submitBtn.disabled = false;
+    if (error) return say('متضافش: ' + error.message, true);
+
+    say('تم إضافة المنتج بنجاح');
+    products();
+  };
+
+  panel.append(el('span', 'البيانات الأساسية', 'sub'), grid, el('span', 'كميات المقاسات', 'sub'), szGrid, submitBtn);
+  toggleBtn.onclick = () => { panel.hidden = !panel.hidden; };
+
+  head.append(toggleBtn);
+  box.append(head, panel);
+  return box;
+}
+
   const [fName, inpName] = makeField('اسم المنتج (إنجليزي)', 'مثال: Nike Dunk Low', 'text', 'ltr');
   const [fDesc, inpDesc] = makeField('اللون / الوصف', 'مثال: Panda White Black');
   const [fPrice, inpPrice] = makeField('السعر (ج.م)', 'مثال: 1500', 'number', 'ltr');
