@@ -403,10 +403,10 @@
           lucide.createIcons();
         }
 
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('admin') === '1') {
-          openSettingsModal();
-        }
+        // const urlParams = new URLSearchParams(window.location.search);
+        // if (urlParams.get('admin') === '1') {
+        //   openSettingsModal();
+        // }
       } catch (err) {
         console.error('Initialization error:', err);
       }
@@ -1139,7 +1139,7 @@
 
       let shipping = 0;
       if (showShippingRow) {
-        shipping = subtotal >= 2500 ? 0 : (SHIPPING_RATES[selectedGov] ?? 100);
+        shipping = SHIPPING_RATES[selectedGov] ?? 100;
       }
 
       return { subtotal, shipping, showShippingRow, total: subtotal + shipping };
@@ -1500,7 +1500,7 @@ if (supabaseClient) {
     governorate: gov,
     address,
     notes,
-    items: itemsForSupabase,
+    items: itemsForRecord,
     subtotal,
     shipping,
     total,
