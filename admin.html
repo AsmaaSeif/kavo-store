@@ -288,6 +288,8 @@ function buildAddProductBox() {
   const [fCat, inpCat] = makeField('التصنيف', 'مثال: Running', 'text', 'ltr');
   const [fPrice, inpPrice] = makeField('السعر (ج.م)', 'مثال: 1000', 'number', 'ltr');
   inpPrice.min = 0;
+  const [fOldPrice, inpOldPrice] = makeField('السعر القديم (اختياري)', 'مثال: 1200', 'number', 'ltr');
+   inpOldPrice.min = 0;
   const [fImg, inpImg] = makeField('مسار الصورة (اختياري)', '/images/kavo-01.jpg', 'text', 'ltr');
 
   const grid = el('div', null, 'form-grid');
