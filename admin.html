@@ -155,7 +155,8 @@ function setTab(tab) {
 
 async function save(table, values, id) {
   const { data, error } = await db.from(table).update(values).eq('id', id).select('id');
-  if (error || !data.length) return say('متحفظش. اتأكد من الصلاحيات.', true);
+  if (error) return say('فشل الحفظ: ' + error.message, true);
+  if (!data || !data.length) return say('لم يتم التعديل (تحقق من صلاحية الحساب).', true);
   say('تم الحفظ بنجاح');
 }
 
