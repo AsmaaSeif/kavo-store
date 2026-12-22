@@ -286,14 +286,14 @@ function buildAddProductBox() {
   const [fDescEn, inpDescEn] = makeField('اللون / الوصف (إنجليزي)', 'مثال: White', 'text', 'ltr');
   const [fDescAr, inpDescAr] = makeField('اللون / الوصف (عربي)', 'مثال: أبيض');
   const [fCat, inpCat] = makeField('التصنيف', 'مثال: Running', 'text', 'ltr');
-  const [fPrice, inpPrice] = makeField('السعر (ج.م)', 'مثال: 1000', 'number', 'ltr');
+  const [fOldPrice, inpOldPrice] = makeField('السعر قبل الخصم (ج.م)', 'مثال: 1800', 'number', 'ltr');
+  inpOldPrice.min = 0;
+  const [fPrice, inpPrice] = makeField('السعر بعد الخصم (ج.م)', 'مثال: 1455', 'number', 'ltr');
   inpPrice.min = 0;
-  const [fOldPrice, inpOldPrice] = makeField('السعر القديم (اختياري)', 'مثال: 1200', 'number', 'ltr');
-   inpOldPrice.min = 0;
   const [fImg, inpImg] = makeField('مسار الصورة (اختياري)', '/images/kavo-01.jpg', 'text', 'ltr');
 
   const grid = el('div', null, 'form-grid');
-  grid.append(fNameEn, fNameAr, fDescEn, fDescAr, fCat, fPrice, fImg);
+  grid.append(fNameEn, fNameAr, fDescEn, fDescAr, fCat, fOldPrice, fPrice, fImg);
 
   const szGrid = el('div', null, 'sz-grid');
   const sizeInputs = DEFAULT_SIZES.map(sz => {
@@ -315,6 +315,7 @@ function buildAddProductBox() {
     const desc_en = inpDescEn.value.trim();
     const desc_ar = inpDescAr.value.trim() || desc_en;
     const category = inpCat.value.trim() || 'Running';
+    const old_price = inpOldPrice.value.trim() ? Math.max(0, Number(inpOldPrice.value) || 0) : null;
     const price = Math.max(0, Number(inpPrice.value) || 0);
     const image = inpImg.value.trim() || '/images/kavo-01.jpg';
     if (!name_en) return say('اكتب اسم المنتج الأول.', true);
@@ -338,6 +339,7 @@ function buildAddProductBox() {
       desc_en,
       desc_ar,
       price,
+      old_price,
       image,
       stock
     });
