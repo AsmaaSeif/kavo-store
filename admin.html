@@ -315,8 +315,14 @@ function buildAddProductBox() {
       sizeInputs.map(([sz, inp]) => [sz, Math.max(0, parseInt(inp.value) || 0)])
     );
 
+    const slug = `${name_en}-${desc_en}`
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'product';
+    const id = `${slug}-${Date.now().toString().slice(-4)}`;
+
     submitBtn.disabled = true;
-    const payload = { name_en, desc_en, price, stock };
+    const payload = { id, name_en, desc_en, price, stock };
     if (image_url) payload.image_url = image_url;
 
     const { error } = await db.from('products').insert(payload);
