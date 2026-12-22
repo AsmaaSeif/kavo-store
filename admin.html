@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kavo | الإدارة</title>
+<style>
+:root{--g:#234022;--c:#faf9f5}
+body{margin:0;background:var(--c);color:#222;font:16px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1,h2{color:var(--g)}
+input,select,button{font:inherit;padding:8px 10px;border:1px solid #bbb;border-radius:8px}
+button{background:var(--g);color:#fff;border:0;cursor:pointer}
+.row{border-bottom:1px solid #ddd;padding:14px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sz input{width:52px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<h1>Kavo الإدارة</h1>
+<div id="login" class="bar">
+  <input id="email" type="email" placeholder="الإيميل" dir="ltr">
+  <input id="pass" type="password" placeholder="كلمة السر" dir="ltr">
+  <button id="in">دخول</button>
+</div>
+<p id="msg" role="status"></p>
+<div id="app" hidden>
+  <div class="bar"><button id="tabO">الأوردرات</button><button id="tabP">المخزون</button><button id="out">خروج</button></div>
+  <div id="list"></div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script>
+const db = supabase.createClient('https://zfldkwvecauzhsijenkn.supabase.co', 'sb_publishable_cUgHXBxZJHzoyg7iJPuqNw_c_zwQPvS');
+const $ = id => document.getElementById(id);
+// textContent فقط: بيانات العملاء متتشغلش كـ HTML
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const say = t => $('msg').textContent = t;
+
+async function save(table, values, id) {
+  const { data, error } = await db.from(table).update(values).eq('id', id).select('id');
+  say(error || !data.length ? 'متحفظش. اتأكد من الصلاحيات.' : 'اتحفظ');
+}
+
+async function orders() {
+  const { data, error } = await db.from('orders').select('*').order('created_at', { ascending: false }).limit(100);
+  if (error) return say(error.message);
+  $('list').replaceChildren(el('h2', 'آخر الأوردرات'), ...data.map(o => {
+    const box = el('div', null, 'row');
+    box.append(
+      el('strong', `${o.order_code} | ${o.total} ج.م`),
+      el('div', `${o.customer_name} | ${o.customer_phone} | ${o.customer_email}`),
+      el('div', `${o.governorate} - ${o.address}`),
+      el('div', (o.items || []).map(i => `${i.name} مقاس ${i.size} (${i.description || ''})`).join('، ')),
+      el('div', o.notes || ''));
+    const s = el('select');
+    [['pending_deposit','مستني العربون'],['completed','العربون وصل'],['rejected','ملغي']]
+      .forEach(([v, t]) => s.add(new Option(t, v, false, v === o.status)));
+    s.onchange = () => save('orders', { status: s.value }, o.id);
+    box.append(s);
+    return box;
+  }));
+}
+
+async function products() {
+  const { data, error } = await db.from('products').select('id,name_en,desc_en,stock').order('id');
+  if (error) return say(error.message);
+  $('list').replaceChildren(el('h2', 'المخزون (0 = خلصان)'), ...data.map(p => {
+    const box = el('div', null, 'row'), bar = el('div', null, 'bar sz');
+    const inputs = Object.entries(p.stock || {}).map(([size, qty]) => {
+      const label = el('label', size + ' '), n = el('input');
+      n.type = 'number'; n.min = 0; n.value = qty;
+      label.append(n); bar.append(label);
+      return [size, n];
+    });
+    const b = el('button', 'حفظ');
+    b.onclick = () => save('products', { stock: Object.fromEntries(inputs.map(([s, n]) => [s, Math.max(0, parseInt(n.value) || 0)])) }, p.id);
+    bar.append(b);
+    box.append(el('strong', `${p.name_en} - ${p.desc_en || ''}`), bar);
+    return box;
+  }));
+}
+
+function show(session) {
+  $('login').hidden = !!session; $('app').hidden = !session;
+  if (session) orders(); else $('list').replaceChildren();
+}
+$('in').onclick = async () => {
+  const { data, error } = await db.auth.signInWithPassword({ email: $('email').value.trim(), password: $('pass').value });
+  if (error) return say('الإيميل أو كلمة السر غلط');
+  say(''); $('pass').value = ''; show(data.session);
+};
+$('out').onclick = async () => { await db.auth.signOut(); show(null); };
+$('tabO').onclick = () => { say(''); orders(); };
+$('tabP').onclick = () => { say(''); products(); };
+db.auth.getSession().then(r => show(r.data.session));
+</script>
+</body>
+</html>
