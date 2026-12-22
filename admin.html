@@ -285,7 +285,15 @@ function buildAddProductBox() {
   const [fNameAr, inpNameAr] = makeField('اسم المنتج (عربي)', 'مثال: إير فورس');
   const [fDescEn, inpDescEn] = makeField('اللون / الوصف (إنجليزي)', 'مثال: White', 'text', 'ltr');
   const [fDescAr, inpDescAr] = makeField('اللون / الوصف (عربي)', 'مثال: أبيض');
-  const [fCat, inpCat] = makeField('التصنيف', 'مثال: Running', 'text', 'ltr');
+  const fCat = el('label', null, 'field');
+  const selCat = el('select');
+  selCat.dir = 'ltr';
+  [
+    ['Running', 'Running'],
+    ['Casual', 'Casual'],
+    ['Limited Drop', 'Limited Drop']
+  ].forEach(([val, label]) => selCat.add(new Option(label, val)));
+  fCat.append(el('span', 'التصنيف'), selCat);
   const [fOldPrice, inpOldPrice] = makeField('السعر قبل الخصم (ج.م)', 'مثال: 1800', 'number', 'ltr');
   inpOldPrice.min = 0;
   const [fPrice, inpPrice] = makeField('السعر بعد الخصم (ج.م)', 'مثال: 1455', 'number', 'ltr');
@@ -314,7 +322,7 @@ function buildAddProductBox() {
     const name_ar = inpNameAr.value.trim() || name_en;
     const desc_en = inpDescEn.value.trim();
     const desc_ar = inpDescAr.value.trim() || desc_en;
-    const category = inpCat.value.trim() || 'Running';
+    const category = selCat.value;
     const old_price = inpOldPrice.value.trim() ? Math.max(0, Number(inpOldPrice.value) || 0) : null;
     const price = Math.max(0, Number(inpPrice.value) || 0);
     const image = inpImg.value.trim() || '/images/kavo-01.jpg';
