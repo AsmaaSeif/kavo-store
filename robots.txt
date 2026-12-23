@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kavo-store-alpha.vercel.app/sitemap.xml
