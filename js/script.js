@@ -69,126 +69,8 @@
     };
 
     // 3. SNEAKERS CATALOG
-    let SNEAKERS = [
-      {
-        id: 'kavo-01',
-        category: 'Running',
-        nameAr: 'Samba Silver',
-        nameEn: 'Samba Silver',
-        price: 800,
-        oldPrice: 1050,
-        badgeAr: 'الأكثر مبيعاً',
-        badgeEn: 'Best Seller',
-        stock: { 37: 2, 38: 2, 39: 2, 40: 2, 41: 2 },
-        sizes: [37, 38, 39, 40, 41],
-        image: createSneakerSvgDataUri('SAMBA SILVER', '#F6F4EB', '#234224')
-      },
-      {
-        id: 'kavo-02',
-        category: 'Running',
-        nameAr: 'Samba Black White',
-        nameEn: 'Samba Black White',
-        price: 800,
-        oldPrice: 1050,
-        badgeAr: null,
-        badgeEn: null,
-        stock: { 37: 2, 38: 2, 39: 2, 40: 2, 41: 2 },
-        sizes: [37, 38, 39, 40, 41],
-        image: createSneakerSvgDataUri('SAMBA BLACK WHITE', '#F6F4EB', '#1E241E')
-      },
-      {
-        id: 'kavo-03',
-        category: 'limited',
-        nameAr: 'Samba Leopard',
-        nameEn: 'Samba Leopard',
-        price: 800,
-        oldPrice: 1100,
-        badgeAr: 'إصدار مميز',
-        badgeEn: 'Limited Drop',
-        stock: { 37: 2, 38: 2, 39: 2, 40: 2, 41: 2 },
-        sizes: [37, 38, 39, 40, 41],
-        image: createSneakerSvgDataUri('SAMBA LEOPARD', '#F6F4EB', '#4A6B4B')
-      },
-      {
-        id: 'kavo-04',
-        category: 'Running',
-        nameAr: 'Samba Off-White Dark-Beige',
-        nameEn: 'Samba Off-White Dark-Beige',
-        price: 800,
-        oldPrice: 1050,
-        badgeAr: null,
-        badgeEn: null,
-        stock: { 37: 2, 38: 2, 39: 2, 40: 2, 41: 2 },
-        sizes: [37, 38, 39, 40, 41],
-        image: createSneakerSvgDataUri('SAMBA DARK BEIGE', '#F6F4EB', '#234224')
-      },
-      {
-        id: 'kavo-05',
-        category: 'Running',
-        nameAr: 'Samba White Black',
-        nameEn: 'Samba White Black',
-        price: 800,
-        oldPrice: 1050,
-        badgeAr: 'تريند',
-        badgeEn: 'Trending',
-        stock: { 37: 2, 38: 2, 39: 2, 40: 2, 41: 2 },
-        sizes: [37, 38, 39, 40, 41],
-        image: createSneakerSvgDataUri('SAMBA WHITE BLACK', '#F6F4EB', '#234224')
-      },
-      {
-        id: 'kavo-06',
-        category: 'casual',
-        nameAr: 'Adidas Campus Dark Green',
-        nameEn: 'Adidas Campus Dark Green',
-        price: 750,
-        oldPrice: 980,
-        badgeAr: 'لون الموسم',
-        badgeEn: 'Top Pick',
-        stock: { 37: 2, 38: 2, 39: 2, 40: 2 },
-        sizes: [37, 38, 39, 40],
-        image: createSneakerSvgDataUri('CAMPUS DARK GREEN', '#F6F4EB', '#234224')
-      },
-      {
-        id: 'kavo-07',
-        category: 'casual',
-        nameAr: 'Adidas Campus Light Grey',
-        nameEn: 'Adidas Campus Light Grey',
-        price: 750,
-        oldPrice: 980,
-        badgeAr: null,
-        badgeEn: null,
-        stock: { 37: 2, 38: 2, 39: 2, 40: 2 },
-        sizes: [37, 38, 39, 40],
-        image: createSneakerSvgDataUri('CAMPUS LIGHT GREY', '#F6F4EB', '#4A6B4B')
-      },
-      {
-        id: 'kavo-08',
-        category: 'casual',
-        nameAr: 'Nike Air Force 1 White',
-        nameEn: 'Nike Air Force 1 White',
-        price: 850,
-        oldPrice: 1120,
-        badgeAr: 'الأكثر مبيعاً',
-        badgeEn: 'Best Seller',
-        stock: { 37: 2, 38: 2, 39: 2, 40: 2, 41: 2 },
-        sizes: [37, 38, 39, 40, 41],
-        image: createSneakerSvgDataUri('AIR FORCE 1 WHITE', '#F6F4EB', '#234224')
-      },
-      {
-        id: 'kavo-09',
-        category: 'casual',
-        nameAr: 'Nike Air Force 1 Black',
-        nameEn: 'Nike Air Force 1 Black',
-        price: 850,
-        oldPrice: 1120,
-        badgeAr: null,
-        badgeEn: null,
-        stock: { 37: 2, 38: 2, 39: 2, 40: 2, 41: 2 },
-        sizes: [37, 38, 39, 40, 41],
-        image: createSneakerSvgDataUri('AIR FORCE 1 BLACK', '#F6F4EB', '#1E241E')
-      }
-    ];
-    let isCatalogLoading = false;
+    let SNEAKERS = [];
+    let isCatalogLoading = true;
 
     // 4. TRANSLATIONS DICTIONARY
     const TRANSLATIONS = {
@@ -256,6 +138,7 @@
         addressLabel: 'العنوان بالتفصيل (المنطقة، الشارع، رقم العمارة) *',
         notesLabel: 'ملاحظات إضافية (اختياري)',
         confirmOrderBtn: 'تأكيد الطلب',
+        depositNote: 'تأكيد الأوردر بيتم بعد دفع عربون، وهنكلمك على واتساب.',
         subtotalLabel: 'المجموع الفرعي:',
         shippingLabel: 'مصاريف الشحن:',
         freeShipping: 'مجاني',
@@ -342,6 +225,7 @@
         addressLabel: 'Detailed Address (Area, Street, Building) *',
         notesLabel: 'Delivery Notes (Optional)',
         confirmOrderBtn: 'Confirm',
+        depositNote: 'A deposit is required to confirm your order. We will contact you on WhatsApp.',
         subtotalLabel: 'Subtotal:',
         shippingLabel: 'Shipping Fee:',
         freeShipping: 'FREE',
@@ -376,12 +260,6 @@
     let toastTimeout = null;
     let orderBannerTimeout = null;
 
-    let ownerSettings = JSON.parse(localStorage.getItem('kavo_owner_settings') || 'null') || {
-      email: 'orders@kavostore.com',
-      formspreeUrl: ''
-    };
-    let ordersLog = JSON.parse(localStorage.getItem('kavo_orders_log') || '[]');
-
     // 6. INITIALIZATION & SUPABASE PRODUCTS FETCH + REALTIME
     window.addEventListener('DOMContentLoaded', async () => {
       try {
@@ -394,6 +272,7 @@
         renderCategoryTabs();
         renderProducts();
         await fetchProductsFromSupabase();
+        isCatalogLoading = false;
         renderProducts();
         updateCartUI();
         initSupabaseRealtime();
@@ -456,7 +335,7 @@
           return;
         }
 
-        if (data && data.length > 0) {
+        if (data) {
           SNEAKERS = data.map(row => {
             const stockObj = row.stock || {};
             const parsedSizes = Object.keys(stockObj)
@@ -485,6 +364,12 @@
               image: (!row.image || isMissingPlaceholder) ? fallbackCardImg : row.image,
             };
           });
+          // شيل من السلة أي منتج اتمسح أو مقاسه خلص
+          cart = cart.filter(i => {
+            const p = SNEAKERS.find(x => x.id === i.productId);
+            return p && getSizeStock(p, i.size) > 0;
+          });
+          saveCart();
         }
       } catch (err) {
         console.error('fetchProductsFromSupabase exception:', err);
@@ -527,22 +412,6 @@
     function getSizeStock(product, size) {
       if (!product.stock || Object.keys(product.stock).length === 0) return 99;
       return Number(product.stock[String(size)] ?? 0);
-    }
-
-    let logoClickCount = 0;
-    let logoClickTimer = null;
-    function handleLogoAdminTrigger(event) {
-      logoClickCount += 1;
-      clearTimeout(logoClickTimer);
-      if (logoClickCount >= 5) {
-        event.preventDefault();
-        logoClickCount = 0;
-        openSettingsModal();
-        return;
-      }
-      logoClickTimer = setTimeout(() => {
-        logoClickCount = 0;
-      }, 1500);
     }
 
 // 7. LANGUAGE SWITCHING (AR <-> EN) & MOBILE MENU
@@ -1294,7 +1163,7 @@
       ].filter(Boolean).join('\n');
     }
 
-    function showTemporaryOrderStatus() {
+    function showTemporaryOrderStatus(orderId) {
       const banner = document.getElementById('orderConfirmationBanner');
       const titleEl = document.getElementById('orderConfirmationTitle');
       const textEl = document.getElementById('orderConfirmationText');
@@ -1307,8 +1176,8 @@
           : 'Your order is in progress';
       }
       textEl.textContent = isAr
-        ? 'سوف يتم التواصل معك على الواتساب لإتمام الأوردر'
-        : 'You will be contacted on WhatsApp to complete the order';
+        ? `رقم الأوردر ${orderId}. هنكلمك على واتساب لدفع العربون وتأكيد الأوردر`
+        : `Order ${orderId}. We will contact you on WhatsApp for the deposit to confirm it`;
 
       banner.classList.remove('hidden');
       banner.classList.add('flex');
@@ -1318,7 +1187,7 @@
       orderBannerTimeout = setTimeout(() => {
         banner.classList.add('hidden');
         banner.classList.remove('flex');
-      }, 5000);
+      }, 15000);
     }
 
     function setPhoneErrorMessage(show, message = '') {
@@ -1375,8 +1244,30 @@
       }
     }
 
+    let isSubmitting = false;
     async function submitOrder(event) {
       event.preventDefault();
+      if (isSubmitting) return; // يمنع الأوردر المكرر
+      isSubmitting = true;
+      const btn = event.target.querySelector('[type="submit"]');
+      btn.disabled = true;
+      try {
+        const count = cart.length;
+        await fetchProductsFromSupabase();
+        if (cart.length < count) {
+          updateCartUI();
+          showCartStep();
+          showToast(currentLang === 'ar' ? 'في منتج بقى غير متاح واتشال من السلة' : 'An item is no longer available and was removed');
+          return;
+        }
+        if (cart.length) await sendOrder();
+      } finally {
+        isSubmitting = false;
+        btn.disabled = false;
+      }
+    }
+
+    async function sendOrder() {
       const t = TRANSLATIONS[currentLang];
 
       const nameInput = document.getElementById('custName');
@@ -1516,28 +1407,6 @@ if (!saved) {
   return;
 }
 
-      if (ownerSettings.formspreeUrl) {
-        fetch(ownerSettings.formspreeUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            orderId,
-            customerName: name,
-            phone,
-            customerEmail: email,
-            governorate: gov,
-            address,
-            notes,
-            total,
-            status: 'pending_deposit',
-            summary: buildLocalizedOrderSummary(orderRecord, 'en')
-          })
-        }).catch(() => {});
-      }
-
-      ordersLog.unshift(orderRecord);
-      localStorage.setItem('kavo_orders_log', JSON.stringify(ordersLog));
-
       cart = [];
       hasSelectedGovernorate = false;
       saveCart();
@@ -1545,63 +1414,7 @@ if (!saved) {
       toggleCart(false);
       document.getElementById('checkoutFormStep').reset();
 
-      showTemporaryOrderStatus();
-    }
-
-    // 12. OWNER SETTINGS & ORDERS LOG MODALS
-    function openSettingsModal() {
-      document.getElementById('ownerEmailInput').value = ownerSettings.email || '';
-      document.getElementById('formspreeUrlInput').value = ownerSettings.formspreeUrl || '';
-      const modal = document.getElementById('settingsModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function closeSettingsModal() {
-      const modal = document.getElementById('settingsModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveOwnerSettings() {
-      ownerSettings = {
-        email: document.getElementById('ownerEmailInput').value.trim(),
-        formspreeUrl: document.getElementById('formspreeUrlInput').value.trim()
-      };
-      localStorage.setItem('kavo_owner_settings', JSON.stringify(ownerSettings));
-      closeSettingsModal();
-      showToast(TRANSLATIONS[currentLang].settingsSavedToast);
-    }
-
-    function openOrdersLogModal() {
-      const listEl = document.getElementById('ordersLogList');
-      if (ordersLog.length === 0) {
-        listEl.innerHTML = `<p class="text-center text-sm text-gray-500 py-8">No orders recorded yet.</p>`;
-      } else {
-        listEl.innerHTML = ordersLog.map(ord => `
-          <div class="p-4 rounded-2xl bg-kavo-creamLight border border-kavo-green/15 text-xs space-y-1.5">
-            <div class="flex items-center justify-between font-extrabold text-kavo-green">
-              <span>${ord.orderId}</span>
-              <span>${formatEnNumber(ord.total)} EGP</span>
-            </div>
-            <p class="font-bold text-kavo-charcoal">${ord.customerName} — <span dir="ltr">${ord.phone}</span></p>
-            <p class="text-kavo-charcoal/75">${ord.governorate} | ${ord.address}</p>
-            <p class="text-kavo-sage font-semibold">
-           ${ord.items.map(i => `${i.name} (${toEnglishDigits(i.size)}${i.qty ? ` x ${toEnglishDigits(i.qty)}` : ''})`).join(' | ')}   
-           </p>
-          </div>
-        `).join('');
-      }
-      const modal = document.getElementById('ordersLogModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeOrdersLogModal() {
-      const modal = document.getElementById('ordersLogModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      showTemporaryOrderStatus(orderId);
     }
 
     function showToast(msg) {
