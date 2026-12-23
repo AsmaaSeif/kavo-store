@@ -1187,7 +1187,7 @@
       orderBannerTimeout = setTimeout(() => {
         banner.classList.add('hidden');
         banner.classList.remove('flex');
-      }, 15000);
+      }, 5000);
     }
 
     function setPhoneErrorMessage(show, message = '') {
