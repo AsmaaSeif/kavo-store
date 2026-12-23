@@ -4,10 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="only light">
-  <title>Kavo | STEP IN STYLE — Sneakers Store</title>
+  <title>Kavo | كوتشيات أونلاين في مصر - Sneakers Egypt</title>
+  <meta name="description" content="متجر Kavo للكوتشيات: اطلب أونلاين من موديلات رياضية وكاجوال، مع توصيل لجميع محافظات مصر ومعاينة عند الاستلام.">
+  <link rel="canonical" href="https://kavo-store-alpha.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kavo-store-alpha.vercel.app/">
+  <meta property="og:title" content="Kavo | كوتشيات أونلاين في مصر - Sneakers Egypt">
+  <meta property="og:description" content="متجر Kavo للكوتشيات: اطلب أونلاين من موديلات رياضية وكاجوال، مع توصيل لجميع محافظات مصر ومعاينة عند الاستلام.">
+  <meta property="og:image" content="https://kavo-store-alpha.vercel.app/images/kavo-Sb.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  
 
   <!-- Google Fonts: Cairo (Arabic) & Plus Jakarta Sans + Caveat (English) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,31 +25,7 @@
   <!-- Lucide Icons -->
 <script src="https://unpkg.com/lucide@1.88.0"></script>
   <!-- Tailwind Custom Theme Configuration -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            kavo: {
-              cream: '#F6F4EB',
-              creamLight: '#FAF9F5',
-              creamDark: '#EAE6D5',
-              green: '#234224',
-              greenHover: '#19311A',
-              sage: '#4A6B4B',
-              sageLight: '#E3EAE3',
-              charcoal: '#1E241E'
-            }
-          },
-          fontFamily: {
-            arabic: ['Cairo', 'sans-serif'],
-            english: ['Plus Jakarta Sans', 'sans-serif'],
-            script: ['Caveat', 'cursive']
-          }
-        }
-      }
-    }
-  </script>
+  
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='95' fill='%23F6F4EB' stroke='%234A6B4B' stroke-width='2.5'/%3E%3Cg fill='none' stroke='%23234224' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 42 74 C 48 73, 55 71, 61 70 M 54 72 C 51 87, 47 102, 43 115 M 73 72 C 66 84, 57 93, 49 97 C 56 101, 63 111, 71 114' stroke-width='5.2'/%3E%3Cpath d='M 94 94 C 86 92, 77 99, 77 108 C 77 115, 84 116, 90 110 C 93 106, 95 100, 96 95 C 95 104, 95 112, 99 114' stroke-width='4.8'/%3E%3Cpath d='M 97 82 C 86 73, 76 74, 78 81 C 80 87, 91 85, 97 82 Z' stroke-width='3.6' fill='%23F6F4EB'/%3E%3Cpath d='M 99 82 C 110 73, 120 74, 118 81 C 116 87, 105 85, 99 82 Z' stroke-width='3.6' fill='%23F6F4EB'/%3E%3Ccircle cx='98' cy='82' r='3' fill='%23234224'/%3E%3Cpath d='M 96 84 C 93 91, 91 96, 89 101' stroke-width='3'/%3E%3Cpath d='M 100 84 C 103 92, 104 99, 103 106' stroke-width='3'/%3E%3Cpath d='M 108 93 C 109 103, 111 113, 115 114 C 120 114, 126 103, 129 93' stroke-width='4.8'/%3E%3Cpath d='M 144 93 C 135 93, 130 101, 131 109 C 132 115, 141 116, 148 111 C 154 106, 154 95, 144 93 Z M 151 100 C 155 101, 159 100, 162 98' stroke-width='4.8'/%3E%3C/g%3E%3Ctext x='100' y='140' text-anchor='middle' fill='%23234224' font-family='Arial,sans-serif' font-size='11.5' font-weight='600' letter-spacing='2.2'%3ESTEP IN STYLE%3C/text%3E%3C/svg%3E">
 
@@ -59,6 +43,7 @@
       transform: none !important;
     }
   </style>
+  <link rel="stylesheet" href="css/tailwind.css">
 </head>
 <body class="bg-kavo-creamLight text-kavo-charcoal antialiased selection:bg-kavo-green selection:text-kavo-cream">
 
@@ -577,6 +562,8 @@
             <input type="text" id="custNotes" class="w-full px-4 py-2.5 rounded-xl bg-white border border-kavo-green/20 text-sm focus:outline-none focus:border-kavo-green" />
           </div>
 
+          <p data-i18n="depositNote" class="text-xs font-bold text-kavo-green">A deposit is required to confirm your order. We will contact you on WhatsApp.</p>
+
           <button type="submit" class="w-full py-3.5 rounded-full bg-kavo-green hover:bg-kavo-greenHover text-kavo-cream font-bold text-sm shadow-lg flex items-center justify-center gap-2 smooth-transition cursor-pointer">
             <i data-lucide="check" class="w-4 h-4"></i>
             <span data-i18n="confirmOrderBtn">Confirm</span>
@@ -616,62 +603,6 @@
       </div>
       <p id="orderConfirmationTitle" class="text-base sm:text-lg font-extrabold leading-relaxed"></p>
       <p id="orderConfirmationText" class="text-sm sm:text-base font-semibold leading-relaxed text-kavo-cream/95"></p>
-    </div>
-  </div>
-
-  <!-- STORE OWNER SETTINGS MODAL -->
-  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-kavo-green/15">
-      <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center gap-2">
-          <i data-lucide="settings" class="w-5 h-5 text-kavo-green"></i>
-          <h3 data-i18n="settingsModalTitle" class="font-extrabold text-lg text-kavo-green">Order Notification Settings</h3>
-        </div>
-        <button type="button" onclick="closeSettingsModal()" class="p-1.5 rounded-full hover:bg-gray-100 text-gray-500 cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <p data-i18n="settingsModalDesc" class="text-xs text-kavo-charcoal/75 leading-relaxed mb-4">
-        Configure store receiver email or Formspree endpoint.
-      </p>
-
-      <div class="space-y-3.5">
-        <div>
-          <label data-i18n="ownerEmailLabel" class="block text-xs font-bold text-kavo-green mb-1">Store Receiver Email</label>
-          <input type="email" id="ownerEmailInput" placeholder="your-store@gmail.com" class="w-full px-4 py-2.5 rounded-xl bg-kavo-creamLight border border-kavo-green/25 text-sm focus:outline-none focus:border-kavo-green" dir="ltr" />
-        </div>
-
-        <div>
-          <label data-i18n="formspreeLabel" class="block text-xs font-bold text-kavo-green mb-1">Formspree Endpoint URL (Optional)</label>
-          <input type="url" id="formspreeUrlInput" placeholder="https://formspree.io/f/xxxxxxxx" class="w-full px-4 py-2.5 rounded-xl bg-kavo-creamLight border border-kavo-green/25 text-sm focus:outline-none focus:border-kavo-green" dir="ltr" />
-        </div>
-      </div>
-
-      <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between gap-2">
-        <button type="button" onclick="openOrdersLogModal()" class="text-xs font-bold text-kavo-sage hover:text-kavo-green flex items-center gap-1 cursor-pointer">
-          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
-          <span data-i18n="ordersLogBtn">Received Orders Log</span>
-        </button>
-
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="closeSettingsModal()" data-i18n="cancelBtn" class="px-4 py-2 rounded-full text-xs font-bold text-gray-600 hover:bg-gray-100 cursor-pointer">Cancel</button>
-          <button type="button" onclick="saveOwnerSettings()" data-i18n="saveSettingsBtn" class="px-5 py-2 rounded-full bg-kavo-green hover:bg-kavo-greenHover text-kavo-cream text-xs font-bold cursor-pointer">Save Settings</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ORDERS LOG MODAL -->
-  <div id="ordersLogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-kavo-green/15 max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
-        <h3 data-i18n="ordersLogTitle" class="font-extrabold text-lg text-kavo-green">Incoming Orders Log</h3>
-        <button type="button" onclick="closeOrdersLogModal()" class="p-1.5 rounded-full hover:bg-gray-100 text-gray-500 cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div id="ordersLogList" class="mt-4 space-y-3 overflow-y-auto flex-1 pe-1"></div>
     </div>
   </div>
 

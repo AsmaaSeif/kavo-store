@@ -186,7 +186,7 @@ function renderOrdersList(rows) {
     addMeta('العنوان', `${o.governorate || ''} - ${o.address || ''}`);
 
     const itemsText = (o.items || [])
-      .map(i => `${i.name} · مقاس ${i.size}${i.description ? ` (${i.description})` : ''}`)
+      .map(i => `${i.name} · مقاس ${i.size} × ${i.qty || 1}${i.description ? ` (${i.description})` : ''}`)
       .join(' | ');
     const itemsBox = el('div', null, 'items-box');
     itemsBox.append(el('strong', 'المنتجات: '), document.createTextNode(itemsText || 'لا يوجد'));
@@ -291,8 +291,8 @@ function buildAddProductBox() {
   selCat.dir = 'ltr';
   [
     ['Running', 'Running'],
-    ['Casual', 'Casual'],
-    ['Limited Drop', 'Limited Drop']
+    ['casual', 'Casual'],
+    ['limited', 'Limited Drop']
   ].forEach(([val, label]) => selCat.add(new Option(label, val)));
   fCat.append(el('span', 'التصنيف'), selCat);
   const [fOldPrice, inpOldPrice] = makeField('السعر قبل الخصم (ج.م)', 'مثال: 1800', 'number', 'ltr');
