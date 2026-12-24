@@ -367,9 +367,30 @@ function buildAddProductBox() {
   return box;
 }
 
+// ينقل المنتج للمكان الجديد ويرقّم الكل من 1
+let moving = false;
+async function moveProduct(list, from, position) {
+  if (moving || !position) return;
+  moving = true;
+  const next = [...list];
+  const [item] = next.splice(from, 1);
+  next.splice(Math.min(Math.max(position, 1), list.length) - 1, 0, item);
+  say('جاري حفظ الترتيب...');
+  const results = await Promise.all(next
+    .map((p, i) => ({ p, n: i + 1 }))
+    .filter(({ p, n }) => p.sort_order !== n)
+    .map(({ p, n }) => db.from('products').update({ sort_order: n }).eq('id', p.id).select('id')));
+  const failed = results.some(r => r.error || !r.data || !r.data.length);
+  const y = window.scrollY;
+  await products();
+  window.scrollTo(0, y);
+  say(failed ? 'فشل حفظ الترتيب، حاول تاني' : 'تم حفظ الترتيب', failed);
+  moving = false;
+}
+
 async function products() {
   setTab('products');
-  const { data, error } = await db.from('products').select('id,name_en,desc_en,stock').order('id');
+  const { data, error } = await db.from('products').select('id,name_en,desc_en,stock,sort_order').order('sort_order').order('id');
   if (error) return say(error.message, true);
 
   const head = el('div', null, 'toolbar');
@@ -377,7 +398,7 @@ async function products() {
 
   const addBox = buildAddProductBox();
 
-  const cards = (data || []).map(p => {
+  const cards = (data || []).map((p, index) => {
     const card = el('div', null, 'prod-card');
     const pHead = el('div', null, 'prod-head');
     pHead.append(el('div', p.name_en, 'prod-title'), el('div', p.desc_en || '', 'prod-desc'));
@@ -408,7 +429,16 @@ async function products() {
       save('products', { stock: nextStock }, p.id);
     };
 
-    card.append(pHead, grid, saveBtn);
+    const orderField = el('label', null, 'field');
+    const orderInput = el('input');
+    orderInput.type = 'number';
+    orderInput.min = 1;
+    orderInput.max = data.length;
+    orderInput.value = index + 1;
+    orderInput.onchange = () => moveProduct(data, index, parseInt(orderInput.value));
+    orderField.append(el('span', 'ترتيب الظهور في الموقع'), orderInput);
+
+    card.append(pHead, orderField, grid, saveBtn);
     return card;
   });
 
