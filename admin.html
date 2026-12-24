@@ -203,7 +203,21 @@ function renderOrdersList(rows) {
     Object.entries(STATUS_LABELS).forEach(([v, t]) => {
       s.add(new Option(t, v, false, v === o.status));
     });
-    s.onchange = () => {
+    s.onchange = async () => {
+      // "ملغي" = مسح الأوردر نهائياً
+      if (s.value === 'rejected') {
+        if (!confirm(`تمسحي الأوردر ${o.order_code} بتاع ${o.customer_name}؟ المسح نهائي.`)) {
+          s.value = o.status;
+          return;
+        }
+        const { data, error } = await db.from('orders').delete().eq('id', o.id).select('id');
+        if (error || !data || !data.length) {
+          s.value = o.status;
+          return say('الأوردر ما اتمسحش: ' + (error ? error.message : 'تحقق من الصلاحية'), true);
+        }
+        await orders();
+        return say('تم مسح الأوردر');
+      }
       o.status = s.value;
       badge.textContent = STATUS_LABELS[s.value] || s.value;
       badge.className = `badge st-${s.value}`;
