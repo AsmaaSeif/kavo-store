@@ -445,7 +445,22 @@ function buildEditPanel(p) {
 
   const toggle = el('button', 'تعديل بيانات المنتج', 'ghost');
   toggle.onclick = () => { panel.hidden = !panel.hidden; };
-  return [toggle, panel];
+  const del = el('button', 'حذف المنتج', 'ghost');
+  del.style.color = '#a32d2d';
+  del.style.marginInlineStart = '8px';
+  del.onclick = async () => {
+    if (!confirm(`متأكدة إنك عايزة تحذفي "${p.name_en} - ${p.desc_en || ''}"؟ الحذف نهائي.`)) return;
+    del.disabled = true;
+    const { data, error } = await db.from('products').delete().eq('id', p.id).select('id');
+    del.disabled = false;
+    if (error) return say('فشل الحذف: ' + error.message, true);
+    if (!data || !data.length) return say('المنتج ما اتحذفش (تحقق من صلاحية الحذف).', true);
+    const y = window.scrollY;
+    await products();
+    window.scrollTo(0, y);
+    say('تم حذف المنتج');
+  };
+  return [toggle, del, panel];
 }
 
 async function products() {
