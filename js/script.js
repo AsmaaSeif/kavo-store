@@ -328,8 +328,8 @@
         const { data, error } = await supabaseClient
           .from('products')
           .select('*')
+          .order('sort_order', { ascending: true })
           .order('id', { ascending: true });
-
         if (error) {
           console.warn('Supabase products fetch error (keeping catalog):', error.message);
           return;
