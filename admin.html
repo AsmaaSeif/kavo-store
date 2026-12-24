@@ -85,6 +85,7 @@ button.ghost:not(.active):hover{background:var(--g-soft)}
 
 .empty{text-align:center;color:var(--muted);padding:32px 16px}
 [hidden]{display:none!important}
+[hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -158,6 +159,7 @@ async function save(table, values, id) {
   if (error) return say('فشل الحفظ: ' + error.message, true);
   if (!data || !data.length) return say('لم يتم التعديل (تحقق من صلاحية الحساب).', true);
   say('تم الحفظ بنجاح');
+  return true;
 }
 
 function renderOrdersList(rows) {
@@ -388,9 +390,67 @@ async function moveProduct(list, from, position) {
   moving = false;
 }
 
+// تعديل بيانات منتج موجود
+function buildEditPanel(p) {
+  const panel = el('div', null, 'form-grid');
+  panel.hidden = true;
+  panel.style.marginTop = '12px';
+  const add = (label, input, value) => {
+    const f = el('label', null, 'field');
+    input.value = value ?? '';
+    f.append(el('span', label), input);
+    panel.append(f);
+    return input;
+  };
+  const field = (label, value, type = 'text') => {
+    const i = el('input');
+    i.type = type;
+    return add(label, i, value);
+  };
+  const nameEn = field('الاسم (إنجليزي)', p.name_en);
+  const nameAr = field('الاسم (عربي)', p.name_ar);
+  const descEn = field('اللون / الوصف (إنجليزي)', p.desc_en);
+  const descAr = field('اللون / الوصف (عربي)', p.desc_ar);
+  const cat = el('select');
+  [['Running', 'Running'], ['casual', 'Casual'], ['limited', 'Limited Drop']]
+    .forEach(([v, t]) => { const o = el('option', t); o.value = v; cat.append(o); });
+  add('التصنيف', cat, p.category);
+  const oldPrice = field('السعر قبل الخصم', p.old_price, 'number');
+  const price = field('السعر بعد الخصم', p.price, 'number');
+  const image = field('مسار الصورة', p.image);
+  image.dir = 'ltr';
+
+  const saveBtn = el('button', 'حفظ التعديلات');
+  saveBtn.onclick = async () => {
+    if (!nameEn.value.trim()) return say('اكتب اسم المنتج.', true);
+    if (!(Number(price.value) > 0)) return say('اكتب سعر صحيح.', true);
+    saveBtn.disabled = true;
+    const ok = await save('products', {
+      name_en: nameEn.value.trim(),
+      name_ar: nameAr.value.trim() || nameEn.value.trim(),
+      desc_en: descEn.value.trim(),
+      desc_ar: descAr.value.trim() || descEn.value.trim(),
+      category: cat.value || p.category,
+      price: Number(price.value),
+      old_price: oldPrice.value.trim() ? Number(oldPrice.value) : null,
+      image: image.value.trim() || p.image
+    }, p.id);
+    saveBtn.disabled = false;
+    if (!ok) return;
+    const y = window.scrollY;
+    await products();
+    window.scrollTo(0, y);
+  };
+  panel.append(saveBtn);
+
+  const toggle = el('button', 'تعديل بيانات المنتج', 'ghost');
+  toggle.onclick = () => { panel.hidden = !panel.hidden; };
+  return [toggle, panel];
+}
+
 async function products() {
   setTab('products');
-  const { data, error } = await db.from('products').select('id,name_en,desc_en,stock,sort_order').order('sort_order').order('id');
+  const { data, error } = await db.from('products').select('id,name_en,name_ar,desc_en,desc_ar,category,price,old_price,image,stock,sort_order').order('sort_order').order('id');
   if (error) return say(error.message, true);
 
   const head = el('div', null, 'toolbar');
@@ -438,7 +498,7 @@ async function products() {
     orderInput.onchange = () => moveProduct(data, index, parseInt(orderInput.value));
     orderField.append(el('span', 'ترتيب الظهور في الموقع'), orderInput);
 
-    card.append(pHead, orderField, grid, saveBtn);
+    card.append(pHead, orderField, grid, saveBtn, ...buildEditPanel(p));
     return card;
   });
 
