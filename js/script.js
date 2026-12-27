@@ -7,6 +7,15 @@
     const supabaseClient = (window.supabase && SUPABASE_URL.startsWith('http'))
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
       : null;
+    
+       // إعدادات EmailJS
+      const EMAILJS_PUBLIC_KEY = 'PzeGYLBoiBoeSwnVi';
+      const EMAILJS_SERVICE_ID = 'service_4ymykcf';
+      const EMAILJS_TEMPLATE_ID = 'template_2nt94q6';
+
+      if (window.emailjs && EMAILJS_PUBLIC_KEY && !EMAILJS_PUBLIC_KEY.startsWith('YOUR_')) {
+        emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+      }
 
     // Enforce English (Latin) digits (0-9) across all displayed numbers and text
     function toEnglishDigits(value) {
@@ -1244,6 +1253,48 @@
         inputEl.classList.add('border-kavo-green/20');
       }
     }
+     
+
+    function sendCustomerOrderEmail(orderRecord) {
+  if (!window.emailjs || !orderRecord || !orderRecord.customerEmail) return;
+  if (
+    EMAILJS_PUBLIC_KEY.startsWith('YOUR_') ||
+    EMAILJS_SERVICE_ID.startsWith('YOUR_') ||
+    EMAILJS_TEMPLATE_ID.startsWith('YOUR_')
+  ) {
+    console.warn('EmailJS keys are not configured yet.');
+    return;
+  }
+
+      const orderItemsText = (orderRecord.items || [])
+        .map(item => `- ${item.nameAr || item.name} | Size: ${item.size} | Qty: ${item.qty} | ${item.lineTotal} EGP`)
+        .join('\n');
+
+      const templateParams = {
+        order_id: orderRecord.orderId,
+        customer_name: orderRecord.customerName,
+        customer_email: orderRecord.customerEmail,
+        customer_phone: orderRecord.phone,
+        governorate: orderRecord.governorate,
+        address: orderRecord.address,
+        notes: orderRecord.notes || '-',
+        order_items: orderItemsText,
+        subtotal: `${orderRecord.subtotal} EGP`,
+        shipping: orderRecord.shipping === 0 ? 'FREE' : `${orderRecord.shipping} EGP`,
+        total: `${orderRecord.total} EGP`
+      };
+
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+        .then(() => {
+          console.log('Customer order email sent:', orderRecord.orderId);
+        })
+        .catch(err => {
+          console.error('EmailJS send error:', err);
+        });
+    }
+ 
+
+
 
     let isSubmitting = false;
     async function submitOrder(event) {
@@ -1408,6 +1459,9 @@ if (!saved) {
   return;
 }
 
+   sendCustomerOrderEmail(orderRecord);
+
+
       cart = [];
       hasSelectedGovernorate = false;
       saveCart();
@@ -1432,8 +1486,7 @@ if (!saved) {
       }, 3500);
     }
 
-//     function toggleMobileMenu(forceState) {
-//   const drawer = document.getElementById('mobileDrawer');
+
 //   const backdrop = document.getElementById('mobileMenuBackdrop');
 //   const btn = document.getElementById('mobileMenuBtn');
 //   if (!drawer || !backdrop) return;
