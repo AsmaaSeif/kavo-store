@@ -926,7 +926,6 @@
 
     function handleEnglishNameInput(inputEl) {
       if (!inputEl) return;
-      // const hasNonEnglish = /[^\x20-\x7E]/.test(inputEl.value);
       const cleaned = inputEl.value.replace(/[^A-Za-z\u0600-\u06FF\s.'-]/g, '');
       if (inputEl.value !== cleaned) {
         inputEl.value = cleaned;
@@ -955,7 +954,8 @@
 
     function isValidEnglishName(nameValue) {
       const trimmed = String(nameValue || '').trim();
-      return /^[A-Za-z][A-Za-z\s.'-]{1,79}$/.test(trimmed);
+      return /^[A-Za-z\u0600-\u06FF][A-Za-z\u0600-\u06FF\s.'-]{1,79}$/.test(trimmed);
+
     }
 
     function isValidEgyptianMobile(phoneValue) {
@@ -1301,6 +1301,16 @@
       const btn = event.target.querySelector('[type="submit"]');
       btn.disabled = true;
       try {
+        const nameInput = document.getElementById('custName');
+        const customerName = nameInput ? nameInput.value : '';
+         if (!isValidEnglishName(customerName)) {
+        const msg = currentLang === 'ar'
+          ? 'يرجى إدخال الاسم بشكل صحيح (عربي أو إنجليزي)'
+          : 'Please enter a valid full name (Arabic or English)';
+        setNameErrorMessage(true, msg);
+        nameInput?.focus();
+        return;
+      }
         const count = cart.length;
         await fetchProductsFromSupabase();
         if (cart.length < count) {
