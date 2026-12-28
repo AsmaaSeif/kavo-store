@@ -926,17 +926,12 @@
 
     function handleEnglishNameInput(inputEl) {
       if (!inputEl) return;
-      const hasNonEnglish = /[^\x20-\x7E]/.test(inputEl.value);
-      const cleaned = inputEl.value.replace(/[^\x20-\x7E]/g, '').replace(/[^A-Za-z\s.'-]/g, '');
+      // const hasNonEnglish = /[^\x20-\x7E]/.test(inputEl.value);
+      const cleaned = inputEl.value.replace(/[^A-Za-z\u0600-\u06FF\s.'-]/g, '');
       if (inputEl.value !== cleaned) {
         inputEl.value = cleaned;
       }
-      if (hasNonEnglish) {
-        const msg = currentLang === 'ar'
-          ? 'الاسم يجب أن يكون بحروف إنجليزية فقط'
-          : 'Full name must be in English letters only';
-        setNameErrorMessage(true, msg);
-      } else if (isValidEnglishName(cleaned)) {
+      if (isValidEnglishName(cleaned)) {
         setNameErrorMessage(false);
       }
     }
