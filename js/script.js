@@ -140,7 +140,8 @@
         browseSneakersBtn: 'تصفح كل الموديلات',
         backToCartBtn: 'الرجوع للسلة',
         fullNameLabel: 'الاسم بالكامل *',
-        phoneLabel: 'رقم الموبايل (واتساب / اتصال) *',
+        phoneLabel: 'رقم الواتساب *',
+        phone2Label: 'رقم آخر (اختياري)',
         emailRequiredLabel: 'البريد الإلكتروني للعميل *',
         govLabel: 'المحافظة / المنطقة *',
         chooseGovPlaceholder: 'اختر المحافظة / المنطقة...',
@@ -227,7 +228,8 @@
         browseSneakersBtn: 'Browse Sneakers',
         backToCartBtn: 'Back to Cart',
         fullNameLabel: 'Full Name *',
-        phoneLabel: 'Mobile Number (WhatsApp / Call) *',
+        phoneLabel: 'WhatsApp Number *',
+        phone2Label: 'Other Number (Optional)',
         emailRequiredLabel: 'Customer Email *',
         govLabel: 'Governorate / Area *',
         chooseGovPlaceholder: 'Choose Governorate / Area...',
@@ -1334,6 +1336,8 @@
       const gov = govSelect.value;
       const address = addressInput.value.trim();
       const notes = notesInput.value.trim();
+      const phone2 = toEnglishDigits(document.getElementById('custPhone2').value).replace(/\D/g, '');
+       if (phone2 && !isValidEgyptianMobile(phone2)) { showToast(t.invalidPhoneToast); return; }
 
       setPhoneErrorMessage(false);
       setNameErrorMessage(false);
@@ -1438,6 +1442,7 @@ if (supabaseClient) {
     order_code: orderId,
     customer_name: name,
     customer_phone: phone,
+    customer_phone2: phone2 || null,
     customer_email: email,
     governorate: gov,
     address,

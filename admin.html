@@ -184,6 +184,7 @@ function renderOrdersList(rows) {
     };
     addMeta('العميل', o.customer_name);
     addMeta('الموبايل', o.customer_phone);
+    addMeta('رقم آخر', o.customer_phone2);
     addMeta('الإيميل', o.customer_email);
     addMeta('العنوان', `${o.governorate || ''} - ${o.address || ''}`);
 
