@@ -622,40 +622,7 @@
 
 
 
-  <!-- عرض الشحن المجاني -->
-<style>
-  html[dir="rtl"] #giftBox .en, html[dir="ltr"] #giftBox .ar { display: none; }
-</style>
-<button id="giftBtn" type="button" style="position:fixed;bottom:16px;left:16px;z-index:40;background:#234022;color:#fff;border:0;border-radius:999px;padding:10px 16px;cursor:pointer">
-  🎁 <span id="giftTime" dir="ltr"></span>
-</button>
-<dialog id="giftBox" style="margin:auto;border:0;border-radius:20px;padding:24px;max-width:320px;text-align:center">
-  <h3 style="font-size:20px;font-weight:700;color:#234022;margin-bottom:16px">
-    <span class="ar">🎁 شحن مجاني داخل إسكندرية فقط</span>
-    <span class="en">🎁 Free shipping inside Alexandria only</span>
-  </h3>
-  <form method="dialog">
-    <button style="background:#234022;color:#fff;border-radius:999px;padding:8px 24px">
-      <span class="ar">تمام</span><span class="en">OK</span>
-    </button>
-  </form>
-</dialog>
-<script>
-(function () {
-  const end = Date.parse('2026-12-27T23:00:00+02:00');
-  const btn = document.getElementById('giftBtn');
-  function tick() {
-    const s = Math.floor((end - Date.now()) / 1000);
-    if (s <= 0) { btn.style.display = 'none'; return; }
-    document.getElementById('giftTime').textContent =
-      [s / 3600, s % 3600 / 60, s % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':');
-    setTimeout(tick, 1000);
-  }
-  btn.onclick = () => document.getElementById('giftBox').showModal();
-  tick();
-})();
-</script>
-    <!-- عرض الشحن المجاني -->
+
 
 </body>
 </html>

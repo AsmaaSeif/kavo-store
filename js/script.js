@@ -1018,7 +1018,6 @@
       let shipping = 0;
       if (showShippingRow) {
         shipping = SHIPPING_RATES[selectedGov] ?? 100;
-        if (selectedGov.includes('Alexandria') && Date.now() < Date.parse('2026-12-27T23:00:00+02:00')) shipping = 0;
       }
 
       return { subtotal, shipping, showShippingRow, total: subtotal + shipping };
