@@ -1448,7 +1448,7 @@ if (supabaseClient) {
   const { error } = await supabaseClient.from('orders').insert([{
     order_code: orderId,
     customer_name: name,
-    customer_phone: phone,
+    whatsapp_phone: phone,
     customer_phone2: phone2 || null,
     customer_email: email,
     governorate: gov,
