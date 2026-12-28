@@ -166,7 +166,7 @@
         addedToast: 'تمت إضافة المنتج إلى السلة!',
         maxStockToast: 'عذراً، هذه أقصى كمية متاحة في المخزون لهذا المقاس!',
         invalidPhoneToast: 'الرقم غير صحيح: أدخل 11 رقماً يبدأ بـ 010 أو 011 أو 012 أو 015 (مثال: 010xxxxxxxx)',
-        invalidNameToast: 'يرجى إدخال الاسم بحروف إنجليزية فقط',
+        invalidNameToast: 'يرجى إدخال الاسم بالحروف فقط',
         invalidEmailToast: 'يرجى إدخال بريد إلكتروني صحيح بحروف إنجليزية فقط',
         orderDoneToast: 'الأوردر تحت التنفيذ وسوف يتم التواصل معك على الواتساب لإتمام الأوردر',
         settingsSavedToast: 'تم حفظ الإعدادات بنجاح!'
@@ -254,8 +254,7 @@
         addedToast: 'Sneaker added to your cart!',
         maxStockToast: 'Sorry, maximum available stock reached for this size!',
         invalidPhoneToast: 'Invalid number: enter 11 digits starting with 010, 011, 012, or 015 (e.g. 010xxxxxxxx)',
-        invalidNameToast: 'Please enter the full name in English letters only',
-        invalidEmailToast: 'Please enter a valid email address in English letters only',
+        invalidNameToast: 'Please enter your name using letters only',        invalidEmailToast: 'Please enter a valid email address in English letters only',
         orderDoneToast: 'Your order is in progress and you will be contacted on WhatsApp to complete the order',
         settingsSavedToast: 'Settings saved successfully!'
       }
@@ -924,22 +923,22 @@
       }
     }
 
-    function handleEnglishNameInput(inputEl) {
-      if (!inputEl) return;
-      const hasNonEnglish = /[^\x20-\x7E]/.test(inputEl.value);
-      const cleaned = inputEl.value.replace(/[^\x20-\x7E]/g, '').replace(/[^A-Za-z\s.'-]/g, '');
-      if (inputEl.value !== cleaned) {
-        inputEl.value = cleaned;
-      }
-      if (hasNonEnglish) {
-        const msg = currentLang === 'ar'
-          ? 'الاسم يجب أن يكون بحروف إنجليزية فقط'
-          : 'Full name must be in English letters only';
-        setNameErrorMessage(true, msg);
-      } else if (isValidEnglishName(cleaned)) {
-        setNameErrorMessage(false);
-      }
-    }
+    // function handleEnglishNameInput(inputEl) {
+    //   if (!inputEl) return;
+    //   const hasNonEnglish = /[^\x20-\x7E]/.test(inputEl.value);
+    //   const cleaned = inputEl.value.replace(/[^\x20-\x7E]/g, '').replace(/[^A-Za-z\s.'-]/g, '');
+    //   if (inputEl.value !== cleaned) {
+    //     inputEl.value = cleaned;
+    //   }
+    //   if (hasNonEnglish) {
+    //     const msg = currentLang === 'ar'
+    //       ? 'الاسم يجب أن يكون بحروف إنجليزية فقط'
+    //       : 'Full name must be in English letters only';
+    //     setNameErrorMessage(true, msg);
+    //   } else if (isValidEnglishName(cleaned)) {
+    //     setNameErrorMessage(false);
+    //   }
+    // }
 
     function handleEnglishEmailInput(inputEl) {
       if (!inputEl) return;
@@ -958,9 +957,13 @@
       }
     }
 
+        function handleEnglishNameInput(inputEl) {
+      setNameErrorMessage(false);
+        }
+
     function isValidEnglishName(nameValue) {
       const trimmed = String(nameValue || '').trim();
-      return /^[A-Za-z][A-Za-z\s.'-]{1,79}$/.test(trimmed);
+     return /^[A-Za-z\u0621-\u065F\u0671-\u06D3][A-Za-z\u0621-\u065F\u0671-\u06D3\s.'-]{1,79}$/.test(trimmed);
     }
 
     function isValidEgyptianMobile(phoneValue) {
