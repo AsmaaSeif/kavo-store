@@ -926,11 +926,17 @@
 
     function handleEnglishNameInput(inputEl) {
       if (!inputEl) return;
-      const cleaned = inputEl.value.replace(/[^A-Za-z\u0600-\u06FF\s.'-]/g, '');
+      const hasNonEnglish = /[^\x20-\x7E]/.test(inputEl.value);
+      const cleaned = inputEl.value.replace(/[^\x20-\x7E]/g, '').replace(/[^A-Za-z\s.'-]/g, '');
       if (inputEl.value !== cleaned) {
         inputEl.value = cleaned;
       }
-      if (isValidEnglishName(cleaned)) {
+      if (hasNonEnglish) {
+        const msg = currentLang === 'ar'
+          ? 'الاسم يجب أن يكون بحروف إنجليزية فقط'
+          : 'Full name must be in English letters only';
+        setNameErrorMessage(true, msg);
+      } else if (isValidEnglishName(cleaned)) {
         setNameErrorMessage(false);
       }
     }
@@ -954,8 +960,7 @@
 
     function isValidEnglishName(nameValue) {
       const trimmed = String(nameValue || '').trim();
-      return /^[A-Za-z\u0600-\u06FF][A-Za-z\u0600-\u06FF\s.'-]{1,79}$/.test(trimmed);
-
+      return /^[A-Za-z][A-Za-z\s.'-]{1,79}$/.test(trimmed);
     }
 
     function isValidEgyptianMobile(phoneValue) {
@@ -1270,8 +1275,8 @@
         order_id: orderRecord.orderId,
         customer_name: orderRecord.customerName,
         customer_email: orderRecord.customerEmail,
-        whatsapp_phone: phone,
-        customer_phone2: orderRecord.phone2 || (typeof phone2 !== 'undefined' ? phone2 : '') || 'لا يوجد',
+        customer_phone: orderRecord.phone,
+        other_phone: orderRecord.phone2 || 'لا يوجد',
         governorate: orderRecord.governorate,
         address: orderRecord.address,
         notes: orderRecord.notes || '-',
@@ -1301,16 +1306,6 @@
       const btn = event.target.querySelector('[type="submit"]');
       btn.disabled = true;
       try {
-        const nameInput = document.getElementById('custName');
-        const customerName = nameInput ? nameInput.value : '';
-         if (!isValidEnglishName(customerName)) {
-        const msg = currentLang === 'ar'
-          ? 'يرجى إدخال الاسم بشكل صحيح (عربي أو إنجليزي)'
-          : 'Please enter a valid full name (Arabic or English)';
-        setNameErrorMessage(true, msg);
-        nameInput?.focus();
-        return;
-      }
         const count = cart.length;
         await fetchProductsFromSupabase();
         if (cart.length < count) {
@@ -1448,7 +1443,7 @@ if (supabaseClient) {
   const { error } = await supabaseClient.from('orders').insert([{
     order_code: orderId,
     customer_name: name,
-    whatsapp_phone: phone,
+    customer_phone: phone,
     customer_phone2: phone2 || null,
     customer_email: email,
     governorate: gov,
