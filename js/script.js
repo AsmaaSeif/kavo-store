@@ -1271,7 +1271,7 @@
         customer_name: orderRecord.customerName,
         customer_email: orderRecord.customerEmail,
         whatsapp_phone: phone,
-        customer_phone2: orderRecord.phone2 || 'لا يوجد',
+        customer_phone2: orderRecord.phone2 || (typeof phone2 !== 'undefined' ? phone2 : '') || 'لا يوجد',
         governorate: orderRecord.governorate,
         address: orderRecord.address,
         notes: orderRecord.notes || '-',
