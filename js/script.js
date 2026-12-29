@@ -169,7 +169,8 @@
         invalidNameToast: 'يرجى إدخال الاسم بالحروف فقط',
         invalidEmailToast: 'يرجى إدخال بريد إلكتروني صحيح بحروف إنجليزية فقط',
         orderDoneToast: 'الأوردر تحت التنفيذ وسوف يتم التواصل معك على الواتساب لإتمام الأوردر',
-        settingsSavedToast: 'تم حفظ الإعدادات بنجاح!'
+        settingsSavedToast: 'تم حفظ الإعدادات بنجاح!',
+        returnsLink: 'سياسة الاستبدال والاسترجاع'
       },
       en: {
         announcement: 'FAST DELIVERY ACROSS EGYPT | SHOP KAVO',
@@ -256,12 +257,14 @@
         invalidPhoneToast: 'Invalid number: enter 11 digits starting with 010, 011, 012, or 015 (e.g. 010xxxxxxxx)',
         invalidNameToast: 'Please enter your name using letters only',        invalidEmailToast: 'Please enter a valid email address in English letters only',
         orderDoneToast: 'Your order is in progress and you will be contacted on WhatsApp to complete the order',
-        settingsSavedToast: 'Settings saved successfully!'
+        settingsSavedToast: 'Settings saved successfully!',
+        returnsLink: 'Return & Exchange Policy'
       }
     };
 
     // 5. APPLICATION STATE
-    let currentLang = 'en';
+    const savedLang = localStorage.getItem('kavo_lang');
+    let currentLang = (savedLang === 'ar' || savedLang === 'en') ? savedLang : 'en';
     let selectedCategory = 'all';
     let cart = JSON.parse(localStorage.getItem('kavo_cart') || '[]');
     let activeProductForModal = null;
@@ -277,7 +280,7 @@
         if (heroImg) {
           heroImg.src = 'images/kavo-Sb.jpeg';
         }
-
+        localStorage.setItem('kavo_lang', currentLang);
         applyLanguage();
         renderCategoryTabs();
         renderProducts();
@@ -458,6 +461,7 @@
 
     function toggleLanguage() {
       currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('kavo_lang', currentLang);
       applyLanguage();
       renderCategoryTabs();
       renderProducts();

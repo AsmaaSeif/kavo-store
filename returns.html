@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="only light">
+  <title>سياسة الاستبدال والاسترجاع — Kavo</title>
+  <meta name="description" content="سياسة الاستبدال والاسترجاع والعربون والاستلام لمتجر Kavo.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@1.88.0"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="bg-kavo-creamLight text-kavo-charcoal antialiased selection:bg-kavo-green selection:text-kavo-cream min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-kavo-cream/95 backdrop-blur-md border-b border-kavo-green/15">
+    <div class="kavo-container">
+      <div class="flex items-center justify-between h-20 gap-4">
+
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-3 group focus:outline-none" aria-label="Kavo Home">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-kavo-cream border-2 border-kavo-green/40 shadow-sm flex items-center justify-center p-1 group-hover:scale-105 smooth-transition shrink-0">
+            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Kavo Logo">
+              <circle cx="100" cy="100" r="95" fill="#F6F4EB" stroke="#4A6B4B" stroke-width="2.5"/>
+              <g fill="none" stroke="#234224" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 42 74 C 48 73, 55 71, 61 70 M 54 72 C 51 87, 47 102, 43 115 M 73 72 C 66 84, 57 93, 49 97 C 56 101, 63 111, 71 114" stroke-width="5.2"/>
+                <path d="M 94 94 C 86 92, 77 99, 77 108 C 77 115, 84 116, 90 110 C 93 106, 95 100, 96 95 C 95 104, 95 112, 99 114" stroke-width="4.8"/>
+                <path d="M 97 82 C 86 73, 76 74, 78 81 C 80 87, 91 85, 97 82 Z" stroke-width="3.6" fill="#F6F4EB"/>
+                <path d="M 99 82 C 110 73, 120 74, 118 81 C 116 87, 105 85, 99 82 Z" stroke-width="3.6" fill="#F6F4EB"/>
+                <circle cx="98" cy="82" r="3" fill="#234224"/>
+                <path d="M 96 84 C 93 91, 91 96, 89 101" stroke-width="3"/>
+                <path d="M 100 84 C 103 92, 104 99, 103 106" stroke-width="3"/>
+                <path d="M 108 93 C 109 103, 111 113, 115 114 C 120 114, 126 103, 129 93" stroke-width="4.8"/>
+                <path d="M 144 93 C 135 93, 130 101, 131 109 C 132 115, 141 116, 148 111 C 154 106, 154 95, 144 93 Z M 151 100 C 155 101, 159 100, 162 98" stroke-width="4.8"/>
+              </g>
+              <text x="100" y="140" text-anchor="middle" fill="#234224" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="600" letter-spacing="2.2">STEP IN STYLE</text>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-3">
+          <a href="index.html" id="backHomeBtn" class="px-4 py-2 rounded-full bg-white border border-kavo-green/20 hover:border-kavo-green text-kavo-green font-bold text-xs sm:text-sm smooth-transition flex items-center gap-1.5">
+            <i data-lucide="arrow-right" class="w-4 h-4 ltr:rotate-180"></i>
+            <span id="backHomeLabel">الرجوع للمتجر</span>
+          </a>
+
+          <button
+            type="button"
+            onclick="togglePolicyLang()"
+            class="px-3.5 py-2 rounded-full border border-kavo-green/30 bg-white/80 hover:bg-kavo-green hover:text-kavo-cream text-kavo-green font-bold text-xs sm:text-sm flex items-center gap-1.5 smooth-transition shadow-xs cursor-pointer"
+          >
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span id="langToggleLabel">English</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 py-12 sm:py-16">
+    <div class="kavo-container max-w-3xl">
+      <div class="text-center mb-10">
+        <span id="policyEyebrow" class="text-xs font-bold uppercase tracking-widest text-kavo-sage">Kavo Store</span>
+        <h1 id="policyTitle" class="text-3xl sm:text-4xl font-extrabold text-kavo-green mt-1.5">سياسة الاستبدال والاسترجاع — Kavo</h1>
+        <p id="policySubtitle" class="text-sm sm:text-base text-kavo-charcoal/75 mt-2"></p>
+      </div>
+
+      <!-- Cards Container -->
+      <div id="policyCards" class="space-y-5"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-kavo-cream border-t border-kavo-green/15 py-6">
+    <div class="kavo-container text-center">
+      <p class="text-xs sm:text-sm text-kavo-charcoal/75 font-medium">
+        © 2026 Kavo. <span id="footerRights">جميع الحقوق محفوظة.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const POLICY_DATA = {
+      ar: {
+        title: 'سياسة الاستبدال والاسترجاع — Kavo',
+        subtitle: 'كل التفاصيل الخاصة بالاستبدال، الاسترجاع، العربون، والاستلام.',
+        back: 'الرجوع للمتجر',
+        langBtn: 'English',
+        rights: 'جميع الحقوق محفوظة.',
+        sections: [
+          {
+            icon: 'repeat',
+            title: 'الاستبدال (تغيير مقاس)',
+            items: [
+              'خلال 24 ساعة من لحظة استلام الأوردر.',
+              'الكوتشي بحالته، متلبسش برة، وبكرتونته ومعاه رقم الأوردر.',
+              'بتبدله بمقاس تاني من نفس الموديل. لو المقاس مش موجود، تختار موديل تاني بنفس السعر أو أعلى وتدفع الفرق.',
+              'شحن الرجوع على العميل، والشحن الجديد علينا.'
+            ]
+          },
+          {
+            icon: 'rotate-ccw',
+            title: 'الاسترجاع (استرداد فلوس)',
+            items: [
+              'لو الكوتشي فيه عيب صناعة أو وصلك غلط: نستبدله أو نرجعلك فلوسك كاملة، والشحن علينا.',
+              'غير كده استبدال بس، مفيش استرجاع كاش.'
+            ]
+          },
+          {
+            icon: 'wallet',
+            title: 'العربون',
+            items: [
+              'العربون بيتحسب من إجمالي الأوردر، مش فلوس زيادة.',
+              'لو ألغيت الأوردر قبل ما يتشحن، العربون يرجعلك كامل.',
+              'لو الأوردر اتحرك مع شركة الشحن ورفضت تستلم من غير سبب، العربون بيتحسب مصاريف شحن.'
+            ]
+          },
+          {
+            icon: 'package-check',
+            title: 'الاستلام',
+            items: [
+              'بتعاين الكوتشي قبل ما تدفع. لو فيه أي مشكلة ارفض الاستلام وكلمنا في نفس اليوم.'
+            ]
+          }
+        ]
+      },
+      en: {
+        title: 'Return & Exchange Policy — Kavo',
+        subtitle: 'Everything you need to know about exchanges, returns, deposits, and delivery.',
+        back: 'Back to Store',
+        langBtn: 'العربية',
+        rights: 'All rights reserved.',
+        sections: [
+          {
+            icon: 'repeat',
+            title: 'Exchange (Size Change)',
+            items: [
+              'Within 24 hours from the moment you receive the order.',
+              'The sneakers must be in original condition, unworn outdoors, in their original box, with the order number.',
+              'Exchange is for another size of the same model. If unavailable, choose another model of equal or higher price and pay the difference.',
+              'Return shipping is covered by the customer, and the new shipping is on us.'
+            ]
+          },
+          {
+            icon: 'rotate-ccw',
+            title: 'Returns (Refunds)',
+            items: [
+              'If the sneakers have a manufacturing defect or you received the wrong item: we will exchange them or issue a full refund, with shipping on us.',
+              'Otherwise, exchanges only; no cash refunds.'
+            ]
+          },
+          {
+            icon: 'wallet',
+            title: 'Deposit',
+            items: [
+              'The deposit is deducted from your total order amount, not an extra fee.',
+              'If you cancel the order before it ships, the deposit is fully refunded.',
+              'If the order is already out with the shipping company and you refuse delivery without a valid reason, the deposit will cover shipping fees.'
+            ]
+          },
+          {
+            icon: 'package-check',
+            title: 'Delivery & Inspection',
+            items: [
+              'Inspect the sneakers before paying. If there is any issue, refuse delivery and contact us the same day.'
+            ]
+          }
+        ]
+      }
+    };
+
+    let currentLang = localStorage.getItem('kavo_lang') || 'en';
+    function renderPolicy() {
+      const t = POLICY_DATA[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.title = t.title;
+
+      document.getElementById('policyTitle').textContent = t.title;
+      document.getElementById('policySubtitle').textContent = t.subtitle;
+      document.getElementById('backHomeLabel').textContent = t.back;
+      document.getElementById('langToggleLabel').textContent = t.langBtn;
+      document.getElementById('footerRights').textContent = t.rights;
+
+      const container = document.getElementById('policyCards');
+      container.innerHTML = t.sections.map(sec => `
+        <section class="bg-white rounded-3xl border border-kavo-green/15 shadow-xs p-6 sm:p-7">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-11 h-11 rounded-2xl bg-kavo-sageLight text-kavo-green flex items-center justify-center shrink-0">
+              <i data-lucide="${sec.icon}" class="w-5 h-5"></i>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-kavo-green">${sec.title}</h2>
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-base text-kavo-charcoal/85 leading-relaxed list-disc list-inside">
+            ${sec.items.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </section>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function togglePolicyLang() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('kavo_lang', currentLang);
+      renderPolicy();
+    }
+
+    renderPolicy();
+  </script>
+</body>
+</html>
