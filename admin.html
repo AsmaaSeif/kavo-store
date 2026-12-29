@@ -84,7 +84,10 @@ button.ghost:not(.active):hover{background:var(--g-soft)}
 .sz-cell.zero{border-color:#efc2c2;background:#fff7f7;color:var(--bad-fg)}
 .sz-cell input{width:100%;padding:6px 8px;text-align:center;font-weight:700}
 
-.sec-title{margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:16px}
+button.tab{background:#fff;color:var(--g);border-color:#c8d1c7}
+button.tab.active{background:var(--g);color:#fff;border-color:var(--g)}
+button.tab:not(.active):hover{background:var(--g-soft)}
 .empty{text-align:center;color:var(--muted);padding:32px 16px}
 [hidden]{display:none!important}
 [hidden]{display:none !important}
@@ -150,6 +153,7 @@ const DEFAULT_SIZES = ['36','37','38','39','40','41','42','43','44','45'];
 
 let cachedOrders = [];
 let refreshOrders = () => {};
+let orderTab = 'pending_deposit';
 let activeTab = 'orders';
 
 function setTab(tab) {
@@ -166,7 +170,7 @@ async function save(table, values, id) {
   return true;
 }
 
-function renderOrdersList(rows, onlyStatus = 'all') {
+function renderOrdersList(rows) {
   const container = $('ordersRows');
   const cards = rows.map(o => {
     const card = el('div', null, 'order-card');
@@ -239,23 +243,23 @@ function renderOrdersList(rows, onlyStatus = 'all') {
     return card;
   });
 
-  // تقسيم الأوردرات حسب الحالة، بترتيب STATUS_LABELS
-  const sections = Object.entries(STATUS_LABELS).map(([status, title]) => ({
-    status, title, list: cards.filter((c, i) => rows[i].status === status)
-  }));
-  const others = cards.filter((c, i) => !STATUS_LABELS[rows[i].status]);
-  if (others.length) sections.push({ status: 'other', title: 'حالات أخرى', list: others });
+  // tab لكل حالة، والعدد جنبها
+  const tabs = Object.entries(STATUS_LABELS);
+  if (rows.some(o => !STATUS_LABELS[o.status])) tabs.push(['other', 'حالات أخرى']);
+  if (!tabs.some(([status]) => status === orderTab)) orderTab = 'pending_deposit';
 
-  const nodes = [];
-  sections
-    .filter(sec => onlyStatus === 'all' || sec.status === onlyStatus)
-    .forEach(sec => {
-      const title = el('h2', null, 'sec-title');
-      title.append(el('span', sec.title, `badge st-${sec.status}`), el('span', `(${sec.list.length})`));
-      nodes.push(title, ...(sec.list.length ? sec.list : [el('div', 'مفيش أوردرات هنا.', 'empty')]));
-    });
+  const inTab = (o, status) => status === 'other' ? !STATUS_LABELS[o.status] : o.status === status;
 
-  container.replaceChildren(...nodes);
+  const bar = el('div', null, 'tabs');
+  tabs.forEach(([status, title]) => {
+    const count = rows.filter(o => inTab(o, status)).length;
+    const btn = el('button', `${title} (${count})`, `tab${status === orderTab ? ' active' : ''}`);
+    btn.onclick = () => { orderTab = status; renderOrdersList(rows); };
+    bar.append(btn);
+  });
+
+  const list = cards.filter((c, i) => inTab(rows[i], orderTab));
+  container.replaceChildren(bar, ...(list.length ? list : [el('div', 'لا يوجد طلبات.', 'empty')]));
 }
 
 async function orders() {
@@ -272,26 +276,19 @@ async function orders() {
   search.type = 'search';
   search.placeholder = 'ابحث بالكود، الاسم، أو الموبايل...';
 
-  const filterStatus = el('select');
-  filterStatus.add(new Option('كل الحالات', 'all'));
-  Object.entries(STATUS_LABELS).forEach(([v, t]) => filterStatus.add(new Option(t, v)));
-
   const applyFilter = () => {
     const q = search.value.trim().toLowerCase();
-    const st = filterStatus.value;
     const filtered = cachedOrders.filter(o => {
-      const matchSt = st === 'all' || o.status === st;
       const hay = `${o.order_code || ''} ${o.customer_name || ''} ${o.customer_phone || ''}`.toLowerCase();
-      return matchSt && (!q || hay.includes(q));
+      return !q || hay.includes(q);
     });
-    renderOrdersList(filtered, st);
+    renderOrdersList(filtered);
   };
   refreshOrders = applyFilter;
 
   search.oninput = applyFilter;
-  filterStatus.onchange = applyFilter;
 
-  filters.append(search, filterStatus);
+  filters.append(search);
   toolbar.append(filters);
 
   const rowsWrap = el('div');
