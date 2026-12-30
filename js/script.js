@@ -1201,11 +1201,7 @@
       banner.classList.add('flex');
       if (window.lucide) lucide.createIcons();
 
-      clearTimeout(orderBannerTimeout);
-      orderBannerTimeout = setTimeout(() => {
-        banner.classList.add('hidden');
-        banner.classList.remove('flex');
-      }, 5000);
+      
     }
 
     function setPhoneErrorMessage(show, message = '') {
