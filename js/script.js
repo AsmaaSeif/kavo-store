@@ -1270,9 +1270,10 @@
     return;
   }
 
+      const cleanText = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
       const orderItemsText = (orderRecord.items || [])
-        .map(item => `- ${item.nameAr || item.name} | Size: ${item.size} | Qty: ${item.qty} | ${item.lineTotal} EGP`)
-        .join('\n');
+      .map(item => `- ${cleanText(item.nameAr || item.name)}\n  Color: ${cleanText(item.colorText || item.description) || '-'}\n  Size: ${item.size} | Qty: ${item.qty} | ${item.lineTotal} EGP`)
+      .join('\n\n');
 
       const templateParams = {
         order_id: orderRecord.orderId,
@@ -1418,6 +1419,7 @@
           ...itemsDetailed[idx],
           id: lookupId,
           nameAr: product.nameAr || itemsDetailed[idx].name,
+          colorText: String(product.descEn || product.descAr || itemsDetailed[idx].description || '').trim(),
           qty,
           unitPrice,
           lineTotal: unitPrice * qty
@@ -1469,8 +1471,6 @@ if (!saved) {
 }
 
    sendCustomerOrderEmail(orderRecord);
-
-
       cart = [];
       hasSelectedGovernorate = false;
       saveCart();
